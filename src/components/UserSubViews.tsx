@@ -93,13 +93,13 @@ export const UserDashboardView: React.FC<{
         <div>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white font-display">Overview</h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-            Welcome back, {user?.fullName || user?.username}. Clean real-time wallet & order summary.
+            Welcome back, {user?.fullName || user?.username}.
           </p>
         </div>
         <button
           type="button"
           onClick={() => onNavigateTab('new-order')}
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-[12px] shadow-sm transition-all cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 ios-glass-btn text-white text-xs font-semibold rounded-[12px] cursor-pointer"
         >
           <IosGlassIcon name="plus_circle" size="xs" surface="dark" /> Quick Order
         </button>
@@ -107,7 +107,7 @@ export const UserDashboardView: React.FC<{
 
       {/* 2x2 / 4-Column Squircle Summary Cards */}
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-4">
-        <div className="ios-glass-card rounded-[16px] p-4 sm:p-5 flex items-center gap-3.5">
+        <div className="ios-glass-card ios-soft-glow rounded-[16px] p-4 sm:p-5 flex items-center gap-3.5">
           <IosGlassIcon name="user_filled" alt="Username" size="lg" tone="sky" />
           <div className="min-w-0">
             <p className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">{user?.username}</p>
@@ -118,7 +118,7 @@ export const UserDashboardView: React.FC<{
         <button
           type="button"
           onClick={() => onNavigateTab('add-funds')}
-          className="ios-glass-card rounded-[16px] p-4 sm:p-5 flex items-center gap-3.5 text-left hover:border-emerald-400 transition-all cursor-pointer"
+          className="ios-glass-card ios-soft-glow rounded-[16px] p-4 sm:p-5 flex items-center gap-3.5 text-left hover:border-emerald-400 transition-all cursor-pointer"
         >
           <IosGlassIcon name="wallet" alt="Balance" size="lg" tone="amber" />
           <div className="min-w-0">
@@ -129,7 +129,7 @@ export const UserDashboardView: React.FC<{
           </div>
         </button>
 
-        <div className="ios-glass-card rounded-[16px] p-4 sm:p-5 flex items-center gap-3.5">
+        <div className="ios-glass-card ios-soft-glow rounded-[16px] p-4 sm:p-5 flex items-center gap-3.5">
           <IosGlassIcon name="dollar_up" alt="Total Spent" size="lg" tone="emerald" />
           <div className="min-w-0">
             <p className="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-mono tabular-nums truncate">
@@ -142,7 +142,7 @@ export const UserDashboardView: React.FC<{
         <button
           type="button"
           onClick={() => onNavigateTab('orders')}
-          className="ios-glass-card rounded-[16px] p-4 sm:p-5 flex items-center gap-3.5 text-left hover:border-emerald-400 transition-all cursor-pointer"
+          className="ios-glass-card ios-soft-glow rounded-[16px] p-4 sm:p-5 flex items-center gap-3.5 text-left hover:border-emerald-400 transition-all cursor-pointer"
         >
           <IosGlassIcon name="briefcase" alt="Your Orders" size="lg" tone="emerald" />
           <div className="min-w-0">
@@ -159,11 +159,11 @@ export const UserDashboardView: React.FC<{
 
       {/* Chart + Quick Actions Row */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-8 ios-glass-card rounded-[16px] p-5 sm:p-6 space-y-4">
+        <div className="lg:col-span-8 ios-glass-card ios-soft-glow rounded-[16px] p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-bold text-slate-900 dark:text-white font-display">Order Velocity</h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Daily order volume across your wallet</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Daily order volume</p>
             </div>
             <div className="flex items-center gap-1 bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 rounded-xl p-1">
               <button
@@ -218,7 +218,7 @@ export const UserDashboardView: React.FC<{
         </div>
 
         <div className="lg:col-span-4 space-y-4">
-          <div className="ios-glass-card rounded-[16px] p-5 space-y-3">
+          <div className="ios-glass-card ios-soft-glow rounded-[16px] p-5 space-y-3">
             <h2 className="text-base font-bold text-slate-900 dark:text-white font-display">Quick Shortcuts</h2>
             <div className="space-y-2">
               {(
@@ -245,7 +245,7 @@ export const UserDashboardView: React.FC<{
             </div>
           </div>
 
-          <div className="rounded-[16px] bg-gradient-to-br from-[#071913] via-emerald-900 to-emerald-700 text-white p-5 relative overflow-hidden shadow-lg">
+          <div className="rounded-[16px] bg-gradient-to-br from-[#071913] via-emerald-900 to-emerald-700 text-white p-5 relative overflow-hidden ios-soft-glow">
             <div className="space-y-1.5">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-amber-300">
                 <IosGlassIcon name="gift" size="xs" surface="dark" /> Partner Program
@@ -253,12 +253,12 @@ export const UserDashboardView: React.FC<{
               <h3 className="text-base font-bold font-display">
                 Earn {bootstrap?.settings?.referral_commission_rate || '10'}% Referral Bonus
               </h3>
-              <p className="text-xs text-emerald-100/85">Share your invite link and earn wallet commission on every approved deposit.</p>
+              <p className="text-xs text-emerald-100/85">Share your invite link to earn commission on deposits.</p>
             </div>
             <button
               type="button"
               onClick={() => onNavigateTab('referrals')}
-              className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-[10px] bg-white text-emerald-900 hover:bg-emerald-50 text-xs font-bold transition-colors cursor-pointer"
+              className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-[10px] bg-white/90 text-emerald-950 hover:bg-white text-xs font-bold transition-colors cursor-pointer"
             >
               Open Referrals <ArrowRight className="w-3.5 h-3.5" />
             </button>
@@ -268,7 +268,7 @@ export const UserDashboardView: React.FC<{
 
       {/* Bottom 3-Column Clean Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div className="ios-glass-card rounded-[16px] p-5 space-y-3">
+        <div className="ios-glass-card ios-soft-glow rounded-[16px] p-5 space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">Recent Orders</h3>
             <button type="button" onClick={() => onNavigateTab('orders')} className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer">
@@ -291,7 +291,7 @@ export const UserDashboardView: React.FC<{
           </div>
         </div>
 
-        <div className="ios-glass-card rounded-[16px] p-5 space-y-3">
+        <div className="ios-glass-card ios-soft-glow rounded-[16px] p-5 space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">Recent Transactions</h3>
             <button type="button" onClick={() => onNavigateTab('transactions')} className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer">
@@ -318,7 +318,7 @@ export const UserDashboardView: React.FC<{
           </div>
         </div>
 
-        <div className="ios-glass-card rounded-[16px] p-5 space-y-3">
+        <div className="ios-glass-card ios-soft-glow rounded-[16px] p-5 space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">Alerts</h3>
             <span className="text-xs text-slate-400">{notifications.length} items</span>
@@ -632,17 +632,17 @@ export const UserAddFundsView: React.FC<{
         <div>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white font-display">Wallet & Add Funds</h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            Instant auto-invoices, verified local mobile banking, and real-time transaction tracking.
+            Instant invoices, local banking, and live transactions.
           </p>
         </div>
 
-        <div className="inline-flex items-center p-1 rounded-[16px] bg-slate-200/80 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10">
+        <div className="inline-flex items-center p-1 rounded-[16px] bg-slate-200/80 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 ios-soft-glow">
           <button
             type="button"
             onClick={() => setSubView('add-fund')}
-            className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-[12px] transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-[12px] cursor-pointer ${
               subView === 'add-fund'
-                ? 'bg-emerald-600 text-white shadow-sm'
+                ? 'ios-glass-btn text-white'
                 : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -652,9 +652,9 @@ export const UserAddFundsView: React.FC<{
           <button
             type="button"
             onClick={() => setSubView('transactions')}
-            className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-[12px] transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-[12px] cursor-pointer ${
               subView === 'transactions'
-                ? 'bg-emerald-600 text-white shadow-sm'
+                ? 'ios-glass-btn text-white'
                 : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -666,14 +666,14 @@ export const UserAddFundsView: React.FC<{
 
       {subView === 'transactions' ? (
         <div className="space-y-5">
-          <div className="ios-glass-card rounded-[20px] p-5 space-y-4">
+          <div className="ios-glass-card ios-soft-glow rounded-[20px] p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-base font-bold text-slate-900 dark:text-white font-display">
                   Transactions & Deposit Ledger
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Every verified deposit, bonus credit, and order settlement in real time.
+                  Deposits, bonus credits, and order charges.
                 </p>
               </div>
               <div className="relative w-full sm:w-64">
@@ -736,7 +736,7 @@ export const UserAddFundsView: React.FC<{
             </div>
           </div>
 
-          <div className="ios-glass-card rounded-[20px] p-5 space-y-3">
+          <div className="ios-glass-card ios-soft-glow rounded-[20px] p-5 space-y-3">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">
               Recent Deposit Invoices ({deposits.length})
             </h3>
@@ -769,10 +769,10 @@ export const UserAddFundsView: React.FC<{
           {/* Left 7 Columns: Quick Gateway Squircle Grid + Grouped Method Box + Guided Instructions + Converter & Pay */}
           <div className="lg:col-span-7 space-y-5">
             {/* 3-Column Quick Gateway Icon Selector Grid */}
-            <div className="ios-glass-card rounded-[22px] p-4 sm:p-5 space-y-3">
+            <div className="ios-glass-card ios-soft-glow rounded-[22px] p-4 sm:p-5 space-y-3">
               <div className="flex items-center justify-between px-0.5">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                  Quick Select Gateway
+                  Payment Methods
                 </span>
                 <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
                   {gateways.length} Available
@@ -921,45 +921,44 @@ export const UserAddFundsView: React.FC<{
 
             {/* Active Checkout Redirect Card */}
             {pendingCheckout && (
-              <div className="ios-glass-card rounded-[20px] p-5 bg-emerald-50/90 dark:bg-emerald-950/50 border border-emerald-400/60 space-y-3">
+              <div className="ios-glass-card ios-soft-glow rounded-[20px] p-5 bg-emerald-50/90 dark:bg-emerald-950/50 border border-emerald-400/60 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-bold text-emerald-900 dark:text-emerald-200">
-                    {pendingCheckout.gatewayName} Checkout Invoice Ready
+                    {pendingCheckout.gatewayName} Invoice Ready
                   </span>
                   <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-300">
                     {pendingCheckout.referenceCode}
                   </span>
                 </div>
                 <p className="text-xs text-emerald-800 dark:text-emerald-200/90">
-                  Complete your payment securely on the connected payment gateway. Your balance credits automatically once verified.
+                  Complete checkout on the payment gateway. Funds credit automatically once verified.
                 </p>
-                <a
-                  href={pendingCheckout.paymentUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-[14px] flex items-center justify-center gap-2 shadow-md transition-all"
-                >
-                  <span>Proceed to Secure Payment</span>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
+                {/^(https?:\/\/|\/)/i.test(pendingCheckout.paymentUrl) ? (
+                  <a
+                    href={pendingCheckout.paymentUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-3 ios-glass-btn text-white text-sm font-bold rounded-[14px] flex items-center justify-center gap-2"
+                  >
+                    <span>Proceed to Payment</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                ) : (
+                  <div className="p-3 rounded-[12px] bg-rose-50 dark:bg-rose-950/40 text-xs font-medium text-rose-700 dark:text-rose-300">
+                    Invalid checkout URL returned by gateway. Contact support with reference {pendingCheckout.referenceCode}.
+                  </div>
+                )}
               </div>
             )}
 
             {/* Guided Instruction Box with English / বাংলা Switcher */}
             {activeGw && (
-              <div className="ios-glass-card rounded-[22px] p-5 sm:p-6 space-y-4">
+              <div className="ios-glass-card ios-soft-glow rounded-[22px] p-5 sm:p-6 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="space-y-1">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Instruction</div>
-                    <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-display flex flex-wrap items-center gap-2">
-                      <span>{activeGw.displayName || activeGw.name}</span>
-                      <span className="px-2.5 py-0.5 rounded-[10px] bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
-                        {guideLang === 'bn'
-                          ? 'তাৎক্ষণিক ব্যালেন্স'
-                          : activeGw.type === 'automatic'
-                            ? 'Instant balance & bonus'
-                            : 'Verified Credit'}
-                      </span>
+                  <div className="space-y-0.5">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Instructions</div>
+                    <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-display">
+                      {activeGw.displayName || activeGw.name}
                     </h2>
                   </div>
 
@@ -968,9 +967,9 @@ export const UserAddFundsView: React.FC<{
                     <button
                       type="button"
                       onClick={() => setGuideLang('en')}
-                      className={`px-3 py-1 rounded-[10px] text-xs font-bold transition-colors cursor-pointer ${
+                      className={`px-3 py-1 rounded-[10px] text-xs font-bold cursor-pointer ${
                         guideLang === 'en'
-                          ? 'bg-emerald-600 text-white shadow-xs'
+                          ? 'ios-glass-btn text-white'
                           : 'text-slate-600 dark:text-slate-300'
                       }`}
                     >
@@ -979,9 +978,9 @@ export const UserAddFundsView: React.FC<{
                     <button
                       type="button"
                       onClick={() => setGuideLang('bn')}
-                      className={`px-3 py-1 rounded-[10px] text-xs font-bold transition-colors cursor-pointer ${
+                      className={`px-3 py-1 rounded-[10px] text-xs font-bold cursor-pointer ${
                         guideLang === 'bn'
-                          ? 'bg-emerald-600 text-white shadow-xs'
+                          ? 'ios-glass-btn text-white'
                           : 'text-slate-600 dark:text-slate-300'
                       }`}
                     >
@@ -990,79 +989,49 @@ export const UserAddFundsView: React.FC<{
                   </div>
                 </div>
 
-                {/* Tiered Bonus Chips (Shown prominently for Binance Pay / Bonus gateways) */}
                 {(isBinanceOrCrypto || Number(activeGw.bonusPercent) > 0) && (
-                  <div className="flex flex-wrap gap-1.5">
-                    {(isBinanceOrCrypto
-                      ? [
-                          { pct: `${Math.max(5, Number(activeGw.bonusPercent || 5)).toFixed(0)}%`, tier: '$100+', highlight: false },
-                          { pct: '6%', tier: '$1k+', highlight: false },
-                          { pct: '7%', tier: '$10k+', highlight: false },
-                          { pct: '8%', tier: '$25k+', highlight: false },
-                          { pct: '10%', tier: '$50k+', highlight: true },
-                        ]
-                      : [
-                          {
-                            pct: `+${Number(activeGw.bonusPercent).toFixed(0)}% Bonus`,
-                            tier: `Min $${activeGw.minAmount}`,
-                            highlight: true,
-                          },
-                        ]
-                    ).map((chip) => (
-                      <span
-                        key={chip.tier}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-[10px] text-[11px] font-bold border ${
-                          chip.highlight
-                            ? 'bg-amber-50 dark:bg-amber-500/15 border-amber-300/70 dark:border-amber-500/30 text-amber-800 dark:text-amber-300'
-                            : 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/25 text-emerald-700 dark:text-emerald-300'
-                        }`}
-                      >
-                        <span>{chip.pct}</span>
-                        <span className="opacity-75 font-mono">{chip.tier}</span>
-                      </span>
-                    ))}
+                  <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                    {isBinanceOrCrypto
+                      ? `Deposit Bonus: ${Math.max(5, Number(activeGw.bonusPercent || 5)).toFixed(0)}% on $100+ · Up to 10% on $50k+`
+                      : `Deposit Bonus: +${Number(activeGw.bonusPercent).toFixed(0)}% added automatically`}
                   </div>
                 )}
 
                 <p className="text-xs text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
                   {activeGw.instructions ||
                     (guideLang === 'bn'
-                      ? `সর্বনিম্ন ডিপোজিট ${formatMoney(activeGw.minAmount, 2)} — পেমেন্ট সম্পন্ন হলে আপনার ব্যালেন্স ডলারে যোগ হবে।`
-                      : `Minimum deposit ${formatMoney(activeGw.minAmount, 2)} · Fee ${activeGw.feePercent}% · Automatic invoice & fast verification.`)}
+                      ? `সর্বনিম্ন ডিপোজিট ${formatMoney(activeGw.minAmount, 2)} — পেমেন্টের পর ব্যালেন্স ডলারে যোগ হবে।`
+                      : `Min deposit ${formatMoney(activeGw.minAmount, 2)} · Fee ${activeGw.feePercent}%`)}
                 </p>
 
-                {/* Tinted Important Warning Box */}
-                <div className="p-3.5 rounded-[14px] bg-rose-50/90 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-500/30 text-xs text-rose-800 dark:text-rose-200 font-medium leading-relaxed">
-                  <strong>{guideLang === 'bn' ? 'গুরুত্বপূর্ণ: ' : 'Important: '}</strong>
+                <div className="p-3 rounded-[14px] bg-rose-50/85 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-500/25 text-xs text-rose-800 dark:text-rose-200 font-medium leading-relaxed">
+                  <strong>{guideLang === 'bn' ? 'সতর্কতা: ' : 'Note: '}</strong>
                   {guideLang === 'bn'
-                    ? 'নিচে দেখানো সঠিক Total পরিমাণটাই পাঠান এবং সঠিক TrxID / Invoice রেফারেন্স ব্যবহার করুন।'
-                    : activeGw.type === 'automatic'
-                      ? 'Pay the exact invoice amount and keep your order reference within 1 hour for instant credit.'
-                      : 'Send the exact calculated total and submit your valid Transaction ID (TrxID) for quick approval.'}
+                    ? 'সঠিক Total পরিমাণ পাঠান এবং সঠিক TrxID ব্যবহার করুন।'
+                    : 'Send the exact Total amount and enter your valid TrxID or order reference.'}
                 </div>
 
-                {/* Numbered 1-4 Guide Steps */}
-                <ol className="space-y-2.5 text-xs text-slate-700 dark:text-slate-200">
+                <ol className="space-y-2 text-xs text-slate-700 dark:text-slate-200">
                   {(guideLang === 'bn'
                     ? [
                         showDualCurrency
-                          ? `USD বা ${secondaryCurrency.code} — যেকোনো একটি ঘরে পরিমাণ লিখুন, অন্যটি নিজে থেকেই হিসাব হবে।`
-                          : 'আপনার পছন্দের ডিপোজিট পরিমাণ (USD) নিচে লিখুন।',
-                        'Extra fee ও Total দেখে নিন, তারপর সবুজ Pay বাটনে ক্লিক করুন।',
+                          ? `USD বা ${secondaryCurrency.code} ঘরে পরিমাণ লিখুন।`
+                          : 'নিচে ডিপোজিটের পরিমাণ (USD) লিখুন।',
+                        'Extra fee ও Total দেখে Pay-তে ক্লিক করুন।',
                         activeGw.type === 'automatic'
-                          ? `${(activeGw.displayName || activeGw.name).split(' (')[0]} পেমেন্ট গেটওয়েতে গিয়ে পেমেন্ট সম্পন্ন করুন।`
-                          : 'নির্দেশনা অনুযায়ী সেন্ড মানি করে আপনার Sender Number এবং TrxID দিন।',
-                        'ভেরিফিকেশন সম্পন্ন হলেই আপনার ব্যালেন্স স্বয়ংক্রিয়ভাবে যোগ হয়ে যাবে।',
+                          ? 'পেমেন্ট গেটওয়েতে গিয়ে পেমেন্ট সম্পন্ন করুন।'
+                          : 'সেন্ড মানি করে Sender Number ও TrxID দিন।',
+                        'ভেরিফিকেশন শেষে ব্যালেন্স যোগ হবে।',
                       ]
                     : [
                         showDualCurrency
-                          ? `Enter your deposit amount in USD or ${secondaryCurrency.code} — both fields stay synced.`
-                          : 'Enter your deposit amount in USD below or pick a quick preset.',
-                        'Review any Extra fee, Bonus credit, and Total before continuing.',
+                          ? `Enter amount in USD or ${secondaryCurrency.code}.`
+                          : 'Enter your deposit amount below.',
+                        'Review any fee, bonus, and total credit.',
                         activeGw.type === 'automatic'
-                          ? `Click Pay to generate your ${(activeGw.displayName || activeGw.name).split(' (')[0]} checkout invoice.`
-                          : 'Complete transfer to the displayed wallet/bank details and paste your TrxID.',
-                        'Your wallet balance updates right after verification completes.',
+                          ? 'Click Pay to open your checkout invoice.'
+                          : 'Complete transfer and submit your TrxID.',
+                        'Balance updates right after verification.',
                       ]
                   ).map((stepText, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
@@ -1088,7 +1057,7 @@ export const UserAddFundsView: React.FC<{
                         navigator.clipboard.writeText(activeGw.configSummary?.receiverNumber || '');
                         notify('Receiver number copied.', 'success');
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-white dark:bg-white/10 border border-slate-200 dark:border-white/10 text-[11px] font-bold cursor-pointer hover:border-emerald-400"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] ios-glass-btn-secondary text-[11px] font-bold cursor-pointer"
                     >
                       <IosGlassIcon name="copy" size="xs" tone="emerald" /> Copy
                     </button>
@@ -1112,7 +1081,7 @@ export const UserAddFundsView: React.FC<{
                               navigator.clipboard.writeText(b.accountNumber);
                               notify('Account number copied.', 'success');
                             }}
-                            className="p-1.5 rounded-[8px] bg-white dark:bg-white/10 border border-slate-200 dark:border-white/10 cursor-pointer"
+                            className="p-1.5 rounded-[8px] ios-glass-btn-secondary cursor-pointer"
                             title="Copy Account Number"
                           >
                             <IosGlassIcon name="copy" size="xs" tone="sky" />
@@ -1122,24 +1091,11 @@ export const UserAddFundsView: React.FC<{
                     ))}
                   </div>
                 )}
-
-                <div className="pt-3 border-t border-slate-200/70 dark:border-white/10 flex flex-wrap items-center justify-center sm:justify-between gap-3 text-xs">
-                  <span className="text-slate-500 dark:text-slate-400 font-medium">
-                    {guideLang === 'bn' ? 'পেমেন্টে কোনো সমস্যা হচ্ছে?' : 'Having trouble with payment?'}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateTab?.('tickets')}
-                    className="px-4 py-2 rounded-[12px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-xs cursor-pointer transition-colors"
-                  >
-                    {guideLang === 'bn' ? 'টিকিট খুলুন' : 'Open Support Ticket'}
-                  </button>
-                </div>
               </div>
             )}
 
             {/* Amount Converter & Pay Card */}
-            <form onSubmit={handleSubmitDeposit} className="ios-glass-card rounded-[22px] p-5 sm:p-6 space-y-5">
+            <form onSubmit={handleSubmitDeposit} className="ios-glass-card ios-soft-glow rounded-[22px] p-5 sm:p-6 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
                   Amount & Checkout
@@ -1150,10 +1106,10 @@ export const UserAddFundsView: React.FC<{
                       key={preset}
                       type="button"
                       onClick={() => handleUsdChange(preset)}
-                      className={`px-3 py-1.5 rounded-[10px] text-xs font-mono font-bold transition-colors cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-[10px] text-xs font-mono font-bold cursor-pointer ${
                         amount === preset
-                          ? 'bg-emerald-600 text-white shadow-xs'
-                          : 'bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 hover:border-emerald-400'
+                          ? 'ios-glass-btn text-white'
+                          : 'ios-glass-btn-secondary'
                       }`}
                     >
                       ${preset}
@@ -1320,7 +1276,7 @@ export const UserAddFundsView: React.FC<{
               <button
                 type="submit"
                 disabled={submitting || !activeGw}
-                className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-sm font-bold rounded-[14px] transition-all disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-600/20"
+                className="w-full py-3.5 ios-glass-btn text-white text-sm font-bold rounded-[14px] disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2.5"
               >
                 <IosGlassIcon name="lock" size="xs" surface="dark" />
                 {submitting
@@ -1334,22 +1290,22 @@ export const UserAddFundsView: React.FC<{
 
           {/* Right 5 Columns: Verification Notice + Promo Coupon + Verification Queue */}
           <div className="lg:col-span-5 space-y-5">
-            <div className={`ios-glass-card rounded-[20px] p-5 bg-gradient-to-br ${activeAccent.tint} flex items-start gap-3 text-xs`}>
+            <div className={`ios-glass-card ios-soft-glow rounded-[20px] p-5 bg-gradient-to-br ${activeAccent.tint} flex items-start gap-3 text-xs`}>
               <IosGlassIcon name="shield_check" size="md" tone="emerald" />
               <div className="space-y-1">
-                <div className="font-bold text-slate-900 dark:text-white">Verified Deposit Settlement</div>
+                <div className="font-bold text-slate-900 dark:text-white">Verified Settlement</div>
                 <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Deposits stay <strong>Pending</strong> until settled by your payment gateway webhook or verified against your TrxID.
+                  Deposits credit automatically after gateway settlement or TrxID verification.
                 </p>
               </div>
             </div>
 
-            <div className="ios-glass-card rounded-[20px] p-6 space-y-3">
+            <div className="ios-glass-card ios-soft-glow rounded-[20px] p-6 space-y-3">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display flex items-center gap-2.5">
                 <IosGlassIcon name="gift" size="sm" tone="amber" /> Redeem Promo Coupon
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Apply an active gift voucher code directly to your balance.
+                Apply a gift voucher to your balance.
               </p>
               <form onSubmit={handleRedeemCoupon} className="flex gap-2">
                 <input
@@ -1361,14 +1317,14 @@ export const UserAddFundsView: React.FC<{
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-[12px] cursor-pointer shadow-sm"
+                  className="px-4 py-2.5 ios-glass-btn text-white text-xs font-bold rounded-[12px] cursor-pointer"
                 >
                   Redeem
                 </button>
               </form>
             </div>
 
-            <div className="ios-glass-card rounded-[20px] p-6 space-y-3">
+            <div className="ios-glass-card ios-soft-glow rounded-[20px] p-6 space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">Verification Timeline</h3>
                 <span className="text-[11px] font-semibold text-slate-400">{deposits.length} requests</span>
@@ -1483,12 +1439,12 @@ export const UserChildPanelsView: React.FC<{
       <div>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white font-display">Child Panels</h1>
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-          Launch your own branded white-label SMM reseller panel connected directly to your wholesale account.
+          Launch your own branded white-label reseller panel.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <form onSubmit={handleOrderPanel} className="lg:col-span-5 ios-glass-card rounded-[16px] p-6 space-y-4">
+        <form onSubmit={handleOrderPanel} className="lg:col-span-5 ios-glass-card ios-soft-glow rounded-[16px] p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold font-display flex items-center gap-2.5 text-slate-900 dark:text-white">
               <IosGlassIcon name="monitor" size="sm" tone="emerald" /> Order Child Panel
@@ -1516,18 +1472,18 @@ export const UserChildPanelsView: React.FC<{
             <input required value={adminUsername} onChange={(e) => setAdminUsername(e.target.value)} placeholder="admin" className={inputCls} />
           </div>
           <div className="p-3 rounded-[12px] bg-slate-50 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-[11px] text-slate-500 dark:text-slate-400">
-            Monthly subscription is charged upfront. Rejected domain requests are refunded automatically.
+            Billed monthly. Rejected domains are refunded automatically.
           </div>
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 shadow-sm text-white text-sm font-bold rounded-[12px] cursor-pointer"
+            className="w-full py-3 ios-glass-btn text-white text-sm font-bold rounded-[12px] cursor-pointer"
           >
             {submitting ? 'Submitting...' : `Order Child Panel (${formatMoney(monthlyPrice)})`}
           </button>
         </form>
 
-        <div className="lg:col-span-7 ios-glass-card rounded-[16px] p-6 space-y-3">
+        <div className="lg:col-span-7 ios-glass-card ios-soft-glow rounded-[16px] p-6 space-y-3">
           <h2 className="text-base font-bold font-display text-slate-900 dark:text-white">Your Child Panels</h2>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
@@ -1663,18 +1619,18 @@ export const UserProfileSecurityView: React.FC<{
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white font-display">Profile, Appearance & Security</h1>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-white font-display">Profile & Appearance</h1>
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-          Customize Light/Dark mode, optional iOS Liquid Glass effect, account security, and API credentials.
+          Manage theme, security, and API credentials.
         </p>
       </div>
 
       {/* Appearance Settings Card (Light/Dark + iOS Liquid Glass Default ON) */}
-      <div className="ios-glass-card rounded-[16px] p-6 grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+      <div className="ios-glass-card ios-soft-glow rounded-[16px] p-6 grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
         <div className="space-y-2">
           <h2 className="text-base font-bold font-display text-slate-900 dark:text-white">Theme Mode</h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Switch between crisp iOS Light Mode and deep Slate Dark Mode. Saved to your account automatically.
+            Choose Light or Dark appearance.
           </p>
           <div className="inline-flex items-center gap-2 pt-1">
             <button
@@ -1683,10 +1639,10 @@ export const UserProfileSecurityView: React.FC<{
                 void setAppearance('light', liquidGlass);
                 notify('Light theme applied.', 'success');
               }}
-              className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-[12px] border transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-[12px] cursor-pointer ${
                 !darkMode
-                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                  : 'bg-white dark:bg-[#16202C] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10'
+                  ? 'ios-glass-btn text-white'
+                  : 'ios-glass-btn-secondary'
               }`}
             >
               <Sun className="w-3.5 h-3.5" /> Light Mode
@@ -1697,10 +1653,10 @@ export const UserProfileSecurityView: React.FC<{
                 void setAppearance('dark', liquidGlass);
                 notify('Dark theme applied.', 'success');
               }}
-              className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-[12px] border transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-[12px] cursor-pointer ${
                 darkMode
-                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                  : 'bg-white dark:bg-[#16202C] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10'
+                  ? 'ios-glass-btn text-white'
+                  : 'ios-glass-btn-secondary'
               }`}
             >
               <Moon className="w-3.5 h-3.5" /> Dark Mode
@@ -1741,7 +1697,7 @@ export const UserProfileSecurityView: React.FC<{
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <form onSubmit={handleSaveProfile} className="ios-glass-card rounded-[16px] p-6 space-y-4">
+        <form onSubmit={handleSaveProfile} className="ios-glass-card ios-soft-glow rounded-[16px] p-6 space-y-4">
           <h2 className="text-base font-bold font-display text-slate-900 dark:text-white">Account Details</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
@@ -1773,13 +1729,13 @@ export const UserProfileSecurityView: React.FC<{
             Enable Two-Factor Security Preference
           </label>
 
-          <button type="submit" className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 shadow-sm text-white text-xs font-bold rounded-[12px] cursor-pointer">
+          <button type="submit" className="px-5 py-2.5 ios-glass-btn text-white text-xs font-bold rounded-[12px] cursor-pointer">
             Save Profile Settings
           </button>
         </form>
 
         <div className="space-y-5">
-          <div className="ios-glass-card rounded-[16px] p-6 space-y-3">
+          <div className="ios-glass-card ios-soft-glow rounded-[16px] p-6 space-y-3">
             <h2 className="text-base font-bold font-display text-slate-900 dark:text-white">Email & SMS Verification</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="p-3 rounded-[12px] border border-slate-200/70 dark:border-white/10 bg-slate-50/70 dark:bg-white/5 flex items-center justify-between gap-2">
@@ -1790,7 +1746,7 @@ export const UserProfileSecurityView: React.FC<{
                 {user?.emailVerified ? (
                   <UserStatusBadge status="verified" />
                 ) : (
-                  <button type="button" onClick={() => handleRequestVerification('email')} className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 shadow-sm text-white rounded-[10px] font-semibold cursor-pointer">
+                  <button type="button" onClick={() => handleRequestVerification('email')} className="px-2.5 py-1 ios-glass-btn text-white rounded-[10px] font-semibold cursor-pointer">
                     Verify
                   </button>
                 )}
@@ -1804,7 +1760,7 @@ export const UserProfileSecurityView: React.FC<{
                 {user?.smsVerified ? (
                   <UserStatusBadge status="verified" />
                 ) : (
-                  <button type="button" onClick={() => handleRequestVerification('sms')} className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 shadow-sm text-white rounded-[10px] font-semibold cursor-pointer">
+                  <button type="button" onClick={() => handleRequestVerification('sms')} className="px-2.5 py-1 ios-glass-btn text-white rounded-[10px] font-semibold cursor-pointer">
                     Verify
                   </button>
                 )}
@@ -1826,7 +1782,7 @@ export const UserProfileSecurityView: React.FC<{
                     placeholder="Enter 6-digit code"
                     className="flex-1 px-3 py-1.5 bg-white dark:bg-white/10 border border-emerald-200 dark:border-white/15 rounded-[10px] font-mono"
                   />
-                  <button type="submit" className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 shadow-sm text-white font-bold rounded-[10px] cursor-pointer">
+                  <button type="submit" className="px-3 py-1.5 ios-glass-btn text-white font-bold rounded-[10px] cursor-pointer">
                     Confirm
                   </button>
                 </div>
@@ -1834,12 +1790,12 @@ export const UserProfileSecurityView: React.FC<{
             )}
           </div>
 
-          <div className="ios-glass-card rounded-[16px] p-6 space-y-3">
+          <div className="ios-glass-card ios-soft-glow rounded-[16px] p-6 space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-bold font-display flex items-center gap-2 text-slate-900 dark:text-white">
                 <IosGlassIcon name="lock_star" size="sm" tone="emerald" /> API Key Management
               </h2>
-              <button type="button" onClick={handleRotateKey} className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 shadow-sm text-white text-xs font-bold rounded-[10px] cursor-pointer flex items-center gap-1.5">
+              <button type="button" onClick={handleRotateKey} className="px-3 py-1.5 ios-glass-btn text-white text-xs font-bold rounded-[10px] cursor-pointer flex items-center gap-1.5">
                 <IosGlassIcon name="refresh" size="xs" surface="dark" /> New Key
               </button>
             </div>
@@ -1867,7 +1823,7 @@ export const UserProfileSecurityView: React.FC<{
 
       {/* Password & Login History */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <form onSubmit={handleChangePassword} className="lg:col-span-4 ios-glass-card rounded-[16px] p-6 space-y-3">
+        <form onSubmit={handleChangePassword} className="lg:col-span-4 ios-glass-card ios-soft-glow rounded-[16px] p-6 space-y-3">
           <h2 className="text-base font-bold font-display text-slate-900 dark:text-white">Change Password</h2>
           <div>
             <label className="block text-xs font-semibold mb-1">Current Password</label>
@@ -1877,12 +1833,12 @@ export const UserProfileSecurityView: React.FC<{
             <label className="block text-xs font-semibold mb-1">New Password (min 8 chars)</label>
             <input type="password" required minLength={8} value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className={inputCls} />
           </div>
-          <button type="submit" className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 shadow-sm text-white text-xs font-bold rounded-[12px] cursor-pointer">
+          <button type="submit" className="w-full py-2.5 ios-glass-btn text-white text-xs font-bold rounded-[12px] cursor-pointer">
             Update Password
           </button>
         </form>
 
-        <div className="lg:col-span-8 ios-glass-card rounded-[16px] p-6 space-y-3">
+        <div className="lg:col-span-8 ios-glass-card ios-soft-glow rounded-[16px] p-6 space-y-3">
           <h2 className="text-base font-bold font-display flex items-center gap-2 text-slate-900 dark:text-white">
             <IosGlassIcon name="shield_check" size="sm" tone="emerald" /> Login History & IP Audit
           </h2>
@@ -1931,11 +1887,11 @@ export const UserApiDocsView: React.FC<{ onGoProfile: () => void }> = ({ onGoPro
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white font-display">API Documentation</h1>
-        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Integrate our SMM Panel directly with your application or child panel.</p>
+        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Connect your application or child panel via API v2.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="ios-glass-card rounded-[16px] p-4 flex items-center justify-between gap-3">
+        <div className="ios-glass-card ios-soft-glow rounded-[16px] p-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <IosGlassIcon name="code" size="md" tone="emerald" />
             <div className="min-w-0">
@@ -1949,26 +1905,26 @@ export const UserApiDocsView: React.FC<{ onGoProfile: () => void }> = ({ onGoPro
               navigator.clipboard.writeText(baseUrl);
               notify('API Base URL copied.', 'success');
             }}
-            className="px-3 py-1.5 bg-slate-100 dark:bg-white/10 hover:bg-emerald-100 dark:hover:bg-white/20 rounded-[10px] text-xs font-semibold cursor-pointer shrink-0"
+            className="px-3 py-1.5 ios-glass-btn-secondary rounded-[10px] text-xs font-semibold cursor-pointer shrink-0"
           >
             Copy
           </button>
         </div>
 
-        <div className="ios-glass-card rounded-[16px] p-4 flex items-center justify-between gap-3">
+        <div className="ios-glass-card ios-soft-glow rounded-[16px] p-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <IosGlassIcon name="lock_star" size="md" tone="sky" />
             <div className="min-w-0">
               <div className="text-xs text-slate-500 dark:text-slate-400">Your API Key</div>
               <div className="text-sm font-mono font-bold text-slate-900 dark:text-white truncate">
-                {user?.apiKeyPreview || 'Generate inside Profile & Appearance'}
+                {user?.apiKeyPreview || 'Generate inside Profile'}
               </div>
             </div>
           </div>
           <button
             type="button"
             onClick={onGoProfile}
-            className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 shadow-sm text-white rounded-[10px] text-xs font-bold cursor-pointer shrink-0"
+            className="px-3.5 py-1.5 ios-glass-btn text-white rounded-[10px] text-xs font-bold cursor-pointer shrink-0"
           >
             Manage
           </button>

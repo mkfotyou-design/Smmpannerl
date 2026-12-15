@@ -106,10 +106,10 @@ const inputCls =
   'px-3.5 py-2 text-xs rounded-[12px] bg-slate-50 dark:bg-[#16202C] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 transition-colors';
 
 const primaryBtnCls =
-  'bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-[12px] shadow-sm active:scale-[0.99] transition-all cursor-pointer';
+  'ios-glass-btn text-white font-semibold rounded-[12px] cursor-pointer';
 
 const modalCardCls =
-  'ios-glass-card rounded-[16px] shadow-2xl border border-slate-200 dark:border-white/15';
+  'ios-glass-card ios-soft-glow rounded-[16px] shadow-2xl border border-slate-200 dark:border-white/15';
 
 export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
   const { user, formatMoney, notify, refreshBootstrap, darkMode, toggleDarkMode, logout } = useApp();
@@ -477,17 +477,25 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
 
   const handleBulkServices = async (action: string, value?: number) => {
     if (selectedSvcIds.length === 0) return;
-    await apiFetch('/api/admin/services/bulk', { method: 'POST', body: JSON.stringify({ ids: selectedSvcIds, action, value }) }, true);
-    setSelectedSvcIds([]);
-    notify('Bulk service update applied.', 'success');
-    await Promise.all([loadAllAdminData(), refreshBootstrap()]);
+    try {
+      await apiFetch('/api/admin/services/bulk', { method: 'POST', body: JSON.stringify({ ids: selectedSvcIds, action, value }) }, true);
+      setSelectedSvcIds([]);
+      notify('Bulk service update applied.', 'success');
+      await Promise.all([loadAllAdminData(), refreshBootstrap()]);
+    } catch (err: unknown) {
+      notify(err instanceof Error ? err.message : 'Bulk update failed.', 'error');
+    }
   };
 
   const openProviderImport = async (providerId: number) => {
-    const res = await apiFetch<{ services: ProviderServiceRow[] }>(`/api/admin/providers/${providerId}/services`, {}, true);
-    setImportCatalog(res.services);
-    setImportProviderId(providerId);
-    setImportSelectedExtIds([]);
+    try {
+      const res = await apiFetch<{ services: ProviderServiceRow[] }>(`/api/admin/providers/${providerId}/services`, {}, true);
+      setImportCatalog(res.services);
+      setImportProviderId(providerId);
+      setImportSelectedExtIds([]);
+    } catch (err: unknown) {
+      notify(err instanceof Error ? err.message : 'Failed to load provider services.', 'error');
+    }
   };
 
   const handleExportServicesJson = async () => {
@@ -673,7 +681,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
             <button
               type="button"
               onClick={loadAllAdminData}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-[10px] border border-slate-200 dark:border-white/15 bg-white dark:bg-[#111827] hover:border-emerald-500 text-slate-800 dark:text-slate-100 cursor-pointer transition-colors"
+              className="ios-glass-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-[10px] text-slate-800 dark:text-slate-100 cursor-pointer"
             >
               <IosGlassIcon
                 name="refresh"
@@ -701,7 +709,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
             <button
               type="button"
               onClick={onBackToUser}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-[10px] border border-slate-200 dark:border-white/15 bg-white dark:bg-[#111827] hover:border-emerald-500 text-slate-800 dark:text-slate-100 cursor-pointer transition-colors"
+              className="ios-glass-btn-secondary hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-[10px] text-slate-800 dark:text-slate-100 cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               User View
@@ -725,12 +733,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
             <div className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
                 {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="ios-glass-card rounded-[14px] p-5 h-24 ios-skeleton" />
+                  <div key={i} className="ios-glass-card ios-soft-glow rounded-[14px] p-5 h-24 ios-skeleton" />
                 ))}
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div className="lg:col-span-7 ios-glass-card rounded-[14px] h-72 ios-skeleton" />
-                <div className="lg:col-span-5 ios-glass-card rounded-[14px] h-72 ios-skeleton" />
+                <div className="lg:col-span-7 ios-glass-card ios-soft-glow rounded-[14px] h-72 ios-skeleton" />
+                <div className="lg:col-span-5 ios-glass-card ios-soft-glow rounded-[14px] h-72 ios-skeleton" />
               </div>
             </div>
           )}
@@ -739,7 +747,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
           {tab === 'overview' && dashboard && (
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                <div className="ios-glass-card rounded-[14px] p-5 flex items-center gap-4">
+                <div className="ios-glass-card ios-soft-glow rounded-[14px] p-5 flex items-center gap-4">
                   <IosGlassIcon name="users_group" size="lg" tone="emerald" />
                   <div>
                     <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Total Users</div>
@@ -748,7 +756,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                     </div>
                   </div>
                 </div>
-                <div className="ios-glass-card rounded-[14px] p-5 flex items-center gap-4">
+                <div className="ios-glass-card ios-soft-glow rounded-[14px] p-5 flex items-center gap-4">
                   <IosGlassIcon name="briefcase" size="lg" tone="sky" />
                   <div>
                     <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Total Orders</div>
@@ -757,7 +765,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                     </div>
                   </div>
                 </div>
-                <div className="ios-glass-card rounded-[14px] p-5 flex items-center gap-4">
+                <div className="ios-glass-card ios-soft-glow rounded-[14px] p-5 flex items-center gap-4">
                   <IosGlassIcon name="dollar" size="lg" tone="amber" />
                   <div>
                     <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Total Revenue</div>
@@ -766,7 +774,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                     </div>
                   </div>
                 </div>
-                <div className="ios-glass-card rounded-[14px] p-5 flex items-center gap-4">
+                <div className="ios-glass-card ios-soft-glow rounded-[14px] p-5 flex items-center gap-4">
                   <IosGlassIcon name="bar_chart" size="lg" tone="emerald" />
                   <div>
                     <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Total Profit</div>
@@ -779,7 +787,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
 
               {/* Period Revenue + Order Status Strip */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                <div className="lg:col-span-4 ios-glass-card rounded-[14px] p-4 grid grid-cols-3 gap-2 text-center">
+                <div className="lg:col-span-4 ios-glass-card ios-soft-glow rounded-[14px] p-4 grid grid-cols-3 gap-2 text-center">
                   <div>
                     <div className="text-[11px] text-slate-500 dark:text-slate-400">Today</div>
                     <div className="text-sm font-bold font-mono text-emerald-600 dark:text-emerald-400">
@@ -801,7 +809,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                 </div>
                 <div className="lg:col-span-8 grid grid-cols-3 sm:grid-cols-6 gap-2.5">
                   {['pending', 'processing', 'in_progress', 'completed', 'partial', 'canceled'].map((st) => (
-                    <div key={st} className="ios-glass-card rounded-[12px] p-3 text-center">
+                    <div key={st} className="ios-glass-card ios-soft-glow rounded-[12px] p-3 text-center">
                       <div className="text-[11px] text-slate-500 dark:text-slate-400 capitalize">
                         {st.replace(/_/g, ' ')}
                       </div>
@@ -815,7 +823,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Emerald Revenue Overview SVG Chart */}
-                <div className="lg:col-span-7 ios-glass-card rounded-[14px] p-6 space-y-4">
+                <div className="lg:col-span-7 ios-glass-card ios-soft-glow rounded-[14px] p-6 space-y-4">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="text-base font-bold text-slate-900 dark:text-white font-display">Revenue Overview</h3>
                     <div className="flex items-center gap-1 bg-slate-100 dark:bg-[#16202C] border border-slate-200 dark:border-white/10 rounded-[10px] p-1">
@@ -899,7 +907,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                 </div>
 
                 {/* Recent Activities */}
-                <div className="lg:col-span-5 ios-glass-card rounded-[14px] p-6 space-y-3">
+                <div className="lg:col-span-5 ios-glass-card ios-soft-glow rounded-[14px] p-6 space-y-3">
                   <h3 className="text-base font-bold text-slate-900 dark:text-white font-display">Recent Activities</h3>
                   <div className="divide-y divide-slate-200/70 dark:divide-white/10 max-h-60 overflow-y-auto text-xs">
                     {dashboard.recentActivities.map((act) => (
@@ -934,7 +942,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                   className={`${inputCls} w-full sm:w-80 bg-white/85 dark:bg-white/5`}
                 />
               </div>
-              <div className="ios-glass-card rounded-[14px] overflow-hidden">
+              <div className="ios-glass-card ios-soft-glow rounded-[14px] overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
@@ -990,13 +998,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                                 defaultValue={u.discountRate}
                                 onBlur={async (e) => {
                                   if (e.target.value !== u.discountRate) {
-                                    await apiFetch(
-                                      `/api/admin/users/${u.id}`,
-                                      { method: 'PATCH', body: JSON.stringify({ discountRate: e.target.value }) },
-                                      true,
-                                    );
-                                    notify(`Updated VIP discount for @${u.username}.`, 'success');
-                                    await loadAllAdminData();
+                                    try {
+                                      await apiFetch(
+                                        `/api/admin/users/${u.id}`,
+                                        { method: 'PATCH', body: JSON.stringify({ discountRate: e.target.value }) },
+                                        true,
+                                      );
+                                      notify(`Updated VIP discount for @${u.username}.`, 'success');
+                                      await loadAllAdminData();
+                                    } catch (err: unknown) {
+                                      notify(err instanceof Error ? err.message : 'Failed to update discount.', 'error');
+                                    }
                                   }
                                 }}
                                 className="w-16 px-2 py-1 text-right font-mono bg-slate-100/80 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 rounded-[10px] text-slate-900 dark:text-white"
@@ -1015,24 +1027,32 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                                 <button
                                   type="button"
                                   onClick={async () => {
-                                    const hist = await apiFetch<NonNullable<typeof inspectUser>>(
-                                      `/api/admin/users/${u.id}/history`,
-                                      {},
-                                      true,
-                                    );
-                                    setInspectUser({ ...hist, user: u });
-                                    setOverrideServiceId(String(svcs[0]?.id ?? ''));
+                                    try {
+                                      const hist = await apiFetch<NonNullable<typeof inspectUser>>(
+                                        `/api/admin/users/${u.id}/history`,
+                                        {},
+                                        true,
+                                      );
+                                      setInspectUser({ ...hist, user: u });
+                                      setOverrideServiceId(String(svcs[0]?.id ?? ''));
+                                    } catch (err: unknown) {
+                                      notify(err instanceof Error ? err.message : 'Failed to load user history.', 'error');
+                                    }
                                   }}
-                                  className="px-2.5 py-1.5 border border-slate-200/80 dark:border-white/10 rounded-[10px] hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold cursor-pointer"
+                                  className="ios-glass-btn-secondary px-2.5 py-1.5 rounded-[10px] text-slate-700 dark:text-slate-200 font-semibold cursor-pointer"
                                 >
                                   Inspect & Rates
                                 </button>
                                 <button
                                   type="button"
                                   onClick={async () => {
-                                    const nextStatus = u.status === 'active' ? 'banned' : 'active';
-                                    await apiFetch(`/api/admin/users/${u.id}`, { method: 'PATCH', body: JSON.stringify({ status: nextStatus }) }, true);
-                                    await loadAllAdminData();
+                                    try {
+                                      const nextStatus = u.status === 'active' ? 'banned' : 'active';
+                                      await apiFetch(`/api/admin/users/${u.id}`, { method: 'PATCH', body: JSON.stringify({ status: nextStatus }) }, true);
+                                      await loadAllAdminData();
+                                    } catch (err: unknown) {
+                                      notify(err instanceof Error ? err.message : 'Failed to update user status.', 'error');
+                                    }
                                   }}
                                   className="inline-flex items-center gap-1 pl-1 pr-2.5 py-1 border border-rose-500/30 text-rose-600 dark:text-rose-400 rounded-[10px] hover:bg-rose-500/10 cursor-pointer"
                                 >
@@ -1144,25 +1164,29 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                         <button
                           type="button"
                           onClick={async () => {
-                            await apiFetch(
-                              `/api/admin/users/${inspectUser.user.id}/service-overrides`,
-                              {
-                                method: 'PUT',
-                                body: JSON.stringify({
-                                  serviceId: Number(overrideServiceId),
-                                  customRatePer1000: overrideCustomRate || undefined,
-                                  isHidden: overrideHidden,
-                                }),
-                              },
-                              true,
-                            );
-                            notify('Client service override saved.', 'success');
-                            const hist = await apiFetch<NonNullable<typeof inspectUser>>(
-                              `/api/admin/users/${inspectUser.user.id}/history`,
-                              {},
-                              true,
-                            );
-                            setInspectUser({ ...hist, user: inspectUser.user });
+                            try {
+                              await apiFetch(
+                                `/api/admin/users/${inspectUser.user.id}/service-overrides`,
+                                {
+                                  method: 'PUT',
+                                  body: JSON.stringify({
+                                    serviceId: Number(overrideServiceId),
+                                    customRatePer1000: overrideCustomRate || undefined,
+                                    isHidden: overrideHidden,
+                                  }),
+                                },
+                                true,
+                              );
+                              notify('Client service override saved.', 'success');
+                              const hist = await apiFetch<NonNullable<typeof inspectUser>>(
+                                `/api/admin/users/${inspectUser.user.id}/history`,
+                                {},
+                                true,
+                              );
+                              setInspectUser({ ...hist, user: inspectUser.user });
+                            } catch (err: unknown) {
+                              notify(err instanceof Error ? err.message : 'Failed to save override.', 'error');
+                            }
                           }}
                           className={`px-3.5 py-2 text-xs ${primaryBtnCls}`}
                         >
@@ -1224,7 +1248,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap gap-2">
-                  <div className="flex flex-wrap gap-1 p-1 ios-glass-card rounded-[12px]">
+                  <div className="flex flex-wrap gap-1 p-1 ios-glass-card ios-soft-glow rounded-[12px]">
                     {['all', 'pending', 'processing', 'in_progress', 'completed', 'partial', 'canceled'].map((st) => (
                       <button
                         key={st}
@@ -1263,7 +1287,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
               </div>
 
               {selectedOrderIds.length > 0 && (
-                <div className="ios-glass-card border-emerald-500/30 rounded-[12px] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="ios-glass-card ios-soft-glow border-emerald-500/30 rounded-[12px] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-bold text-emerald-600 dark:text-emerald-400">
                     {selectedOrderIds.length} orders selected
                   </span>
@@ -1273,12 +1297,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                         key={st}
                         type="button"
                         onClick={async () => {
-                          await apiFetch('/api/admin/orders/bulk', { method: 'POST', body: JSON.stringify({ ids: selectedOrderIds, status: st }) }, true);
-                          setSelectedOrderIds([]);
-                          notify(`Bulk updated orders to ${st}.`, 'success');
-                          await loadAllAdminData();
+                          try {
+                            await apiFetch('/api/admin/orders/bulk', { method: 'POST', body: JSON.stringify({ ids: selectedOrderIds, status: st }) }, true);
+                            setSelectedOrderIds([]);
+                            notify(`Bulk updated orders to ${st}.`, 'success');
+                            await loadAllAdminData();
+                          } catch (err: unknown) {
+                            notify(err instanceof Error ? err.message : 'Bulk order update failed.', 'error');
+                          }
                         }}
-                        className="px-3 py-1 bg-white dark:bg-white/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-semibold rounded-[10px] capitalize cursor-pointer"
+                        className="ios-glass-btn-secondary px-3 py-1 text-emerald-700 dark:text-emerald-300 font-semibold rounded-[10px] capitalize cursor-pointer"
                       >
                         Set {st.replace(/_/g, ' ')}
                       </button>
@@ -1287,7 +1315,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                 </div>
               )}
 
-              <div className="ios-glass-card rounded-[14px] overflow-hidden">
+              <div className="ios-glass-card ios-soft-glow rounded-[14px] overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
@@ -1342,13 +1370,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                                 onChange={async (e) => {
                                   const next = e.target.value;
                                   const remains = next === 'partial' ? Math.max(1, Math.floor(o.quantity / 2)) : undefined;
-                                  await apiFetch(
-                                    `/api/admin/orders/${o.id}/status`,
-                                    { method: 'PATCH', body: JSON.stringify({ status: next, remains }) },
-                                    true,
-                                  );
-                                  notify(`Order #${o.orderNumber} updated to ${next}.`, 'success');
-                                  await loadAllAdminData();
+                                  try {
+                                    await apiFetch(
+                                      `/api/admin/orders/${o.id}/status`,
+                                      { method: 'PATCH', body: JSON.stringify({ status: next, remains }) },
+                                      true,
+                                    );
+                                    notify(`Order #${o.orderNumber} updated to ${next}.`, 'success');
+                                    await loadAllAdminData();
+                                  } catch (err: unknown) {
+                                    notify(err instanceof Error ? err.message : 'Status update failed.', 'error');
+                                  }
                                 }}
                                 className="px-2.5 py-1.5 rounded-[10px] bg-slate-100/90 dark:bg-white/10 border border-slate-200/70 dark:border-white/10 text-slate-800 dark:text-white text-xs"
                               >
@@ -1365,13 +1397,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                                   <button
                                     type="button"
                                     onClick={async () => {
-                                      const act = o.subscriptionStatus === 'paused' ? 'resume' : 'pause';
-                                      await apiFetch(
-                                        `/api/admin/orders/${o.id}/subscription`,
-                                        { method: 'POST', body: JSON.stringify({ action: act }) },
-                                        true,
-                                      );
-                                      await loadAllAdminData();
+                                      try {
+                                        const act = o.subscriptionStatus === 'paused' ? 'resume' : 'pause';
+                                        await apiFetch(
+                                          `/api/admin/orders/${o.id}/subscription`,
+                                          { method: 'POST', body: JSON.stringify({ action: act }) },
+                                          true,
+                                        );
+                                        await loadAllAdminData();
+                                      } catch (err: unknown) {
+                                        notify(err instanceof Error ? err.message : 'Subscription action failed.', 'error');
+                                      }
                                     }}
                                     className="px-2 py-1 border border-amber-500/30 text-amber-600 dark:text-amber-400 rounded-[10px] cursor-pointer inline-flex items-center gap-1"
                                   >
@@ -1386,14 +1422,18 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                                 <button
                                   type="button"
                                   onClick={async () => {
-                                    const res = await apiFetch<{ logs: NonNullable<typeof orderLogsModal>['logs'] }>(
-                                      `/api/admin/orders/${o.id}/logs`,
-                                      {},
-                                      true,
-                                    );
-                                    setOrderLogsModal({ orderNumber: o.orderNumber, logs: res.logs });
+                                    try {
+                                      const res = await apiFetch<{ logs: NonNullable<typeof orderLogsModal>['logs'] }>(
+                                        `/api/admin/orders/${o.id}/logs`,
+                                        {},
+                                        true,
+                                      );
+                                      setOrderLogsModal({ orderNumber: o.orderNumber, logs: res.logs });
+                                    } catch (err: unknown) {
+                                      notify(err instanceof Error ? err.message : 'Failed to load logs.', 'error');
+                                    }
                                   }}
-                                  className="px-2.5 py-1 border border-slate-200/80 dark:border-white/10 rounded-[10px] hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 cursor-pointer"
+                                  className="ios-glass-btn-secondary px-2.5 py-1 rounded-[10px] text-slate-700 dark:text-slate-200 cursor-pointer"
                                 >
                                   Logs
                                 </button>
@@ -1409,7 +1449,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                                         notify(err instanceof Error ? err.message : 'Sync failed.', 'error');
                                       }
                                     }}
-                                    className="px-2.5 py-1 border border-slate-200/80 dark:border-white/10 rounded-[10px] hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 cursor-pointer"
+                                    className="ios-glass-btn-secondary px-2.5 py-1 rounded-[10px] text-slate-700 dark:text-slate-200 cursor-pointer"
                                   >
                                     Sync
                                   </button>
@@ -1418,13 +1458,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                                   <button
                                     type="button"
                                     onClick={async () => {
-                                      await apiFetch(
-                                        `/api/admin/orders/${o.id}/status`,
-                                        { method: 'PATCH', body: JSON.stringify({ status: 'canceled' }) },
-                                        true,
-                                      );
-                                      notify(`Order #${o.orderNumber} refunded.`, 'success');
-                                      await loadAllAdminData();
+                                      try {
+                                        await apiFetch(
+                                          `/api/admin/orders/${o.id}/status`,
+                                          { method: 'PATCH', body: JSON.stringify({ status: 'canceled' }) },
+                                          true,
+                                        );
+                                        notify(`Order #${o.orderNumber} refunded.`, 'success');
+                                        await loadAllAdminData();
+                                      } catch (err: unknown) {
+                                        notify(err instanceof Error ? err.message : 'Refund failed.', 'error');
+                                      }
                                     }}
                                     className="px-2.5 py-1 border border-rose-500/30 text-rose-600 dark:text-rose-400 rounded-[10px] hover:bg-rose-500/10 cursor-pointer"
                                   >
@@ -1441,7 +1485,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
               </div>
 
               {/* Refill Queue */}
-              <div className="ios-glass-card rounded-[14px] overflow-hidden">
+              <div className="ios-glass-card ios-soft-glow rounded-[14px] overflow-hidden">
                 <div className="px-5 py-3.5 border-b border-slate-200/70 dark:border-white/10">
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">Refill Requests Queue</h3>
                 </div>
@@ -1455,8 +1499,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                         <button
                           type="button"
                           onClick={async () => {
-                            await apiFetch(`/api/admin/refills/${r.id}`, { method: 'PATCH', body: JSON.stringify({ status: 'completed' }) }, true);
-                            await loadAllAdminData();
+                            try {
+                              await apiFetch(`/api/admin/refills/${r.id}`, { method: 'PATCH', body: JSON.stringify({ status: 'completed' }) }, true);
+                              await loadAllAdminData();
+                            } catch (err: unknown) {
+                              notify(err instanceof Error ? err.message : 'Failed to complete refill.', 'error');
+                            }
                           }}
                           className={`px-3 py-1.5 text-xs ${primaryBtnCls}`}
                         >
@@ -1465,8 +1513,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                         <button
                           type="button"
                           onClick={async () => {
-                            await apiFetch(`/api/admin/refills/${r.id}`, { method: 'PATCH', body: JSON.stringify({ status: 'rejected' }) }, true);
-                            await loadAllAdminData();
+                            try {
+                              await apiFetch(`/api/admin/refills/${r.id}`, { method: 'PATCH', body: JSON.stringify({ status: 'rejected' }) }, true);
+                              await loadAllAdminData();
+                            } catch (err: unknown) {
+                              notify(err instanceof Error ? err.message : 'Failed to reject refill.', 'error');
+                            }
                           }}
                           className="px-3 py-1.5 border border-rose-500/30 text-rose-600 dark:text-rose-400 rounded-[10px] cursor-pointer"
                         >
@@ -1601,21 +1653,25 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
           {/* 4. SERVICES & CATEGORIES */}
           {tab === 'services' && (
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
-              <div className="ios-glass-card rounded-[14px] p-5 space-y-4">
+              <div className="ios-glass-card ios-soft-glow rounded-[14px] p-5 space-y-4">
                 <h3 className="text-sm font-bold font-display text-slate-900 dark:text-white">
                   Categories ({cats.length})
                 </h3>
                 <form
                   onSubmit={async (e) => {
                     e.preventDefault();
-                    await apiFetch(
-                      '/api/admin/categories',
-                      { method: 'POST', body: JSON.stringify({ name: newCatName, platform: newCatPlatform }) },
-                      true,
-                    );
-                    setNewCatName('');
-                    notify('Category created.', 'success');
-                    await Promise.all([loadAllAdminData(), refreshBootstrap()]);
+                    try {
+                      await apiFetch(
+                        '/api/admin/categories',
+                        { method: 'POST', body: JSON.stringify({ name: newCatName, platform: newCatPlatform }) },
+                        true,
+                      );
+                      setNewCatName('');
+                      notify('Category created.', 'success');
+                      await Promise.all([loadAllAdminData(), refreshBootstrap()]);
+                    } catch (err: unknown) {
+                      notify(err instanceof Error ? err.message : 'Failed to create category.', 'error');
+                    }
                   }}
                   className="flex flex-wrap gap-2"
                 >
@@ -1648,8 +1704,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                       <button
                         type="button"
                         onClick={async () => {
-                          await apiFetch(`/api/admin/categories/${c.id}`, { method: 'DELETE' }, true);
-                          await Promise.all([loadAllAdminData(), refreshBootstrap()]);
+                          try {
+                            await apiFetch(`/api/admin/categories/${c.id}`, { method: 'DELETE' }, true);
+                            await Promise.all([loadAllAdminData(), refreshBootstrap()]);
+                          } catch (err: unknown) {
+                            notify(err instanceof Error ? err.message : 'Failed to delete category.', 'error');
+                          }
                         }}
                         className="text-rose-500 hover:text-rose-600 cursor-pointer"
                       >
@@ -1660,7 +1720,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                 </div>
               </div>
 
-              <div className="ios-glass-card rounded-[14px] overflow-hidden">
+              <div className="ios-glass-card ios-soft-glow rounded-[14px] overflow-hidden">
                 <div className="px-5 py-4 border-b border-slate-200/70 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">
@@ -1703,14 +1763,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                     <button
                       type="button"
                       onClick={handleExportServicesJson}
-                      className="inline-flex items-center gap-1.5 pl-1.5 pr-3 py-1 border border-slate-200/80 dark:border-white/15 rounded-[10px] text-xs font-semibold hover:bg-slate-100 dark:hover:bg-white/10 text-slate-800 dark:text-slate-200 cursor-pointer"
+                      className="ios-glass-btn-secondary inline-flex items-center gap-1.5 pl-1.5 pr-3 py-1 rounded-[10px] text-xs font-semibold text-slate-800 dark:text-slate-200 cursor-pointer"
                     >
                       <IosGlassIcon name="download" size="xs" tone="emerald" /> Export JSON
                     </button>
                     <button
                       type="button"
                       onClick={() => setImportJsonOpen(true)}
-                      className="inline-flex items-center gap-1.5 pl-1.5 pr-3 py-1 border border-slate-200/80 dark:border-white/15 rounded-[10px] text-xs font-semibold hover:bg-slate-100 dark:hover:bg-white/10 text-slate-800 dark:text-slate-200 cursor-pointer"
+                      className="ios-glass-btn-secondary inline-flex items-center gap-1.5 pl-1.5 pr-3 py-1 rounded-[10px] text-xs font-semibold text-slate-800 dark:text-slate-200 cursor-pointer"
                     >
                       <IosGlassIcon name="upload" size="xs" tone="sky" /> Import JSON
                     </button>
@@ -1803,12 +1863,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                             <button
                               type="button"
                               onClick={async () => {
-                                await apiFetch(
-                                  `/api/admin/services/${s.id}`,
-                                  { method: 'PATCH', body: JSON.stringify({ isActive: !s.isActive }) },
-                                  true,
-                                );
-                                await Promise.all([loadAllAdminData(), refreshBootstrap()]);
+                                try {
+                                  await apiFetch(
+                                    `/api/admin/services/${s.id}`,
+                                    { method: 'PATCH', body: JSON.stringify({ isActive: !s.isActive }) },
+                                    true,
+                                  );
+                                  await Promise.all([loadAllAdminData(), refreshBootstrap()]);
+                                } catch (err: unknown) {
+                                  notify(err instanceof Error ? err.message : 'Failed to toggle service.', 'error');
+                                }
                               }}
                               className={`px-2.5 py-1 rounded-[10px] border cursor-pointer font-semibold ${
                                 s.isActive
@@ -1824,9 +1888,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                               <button
                                 type="button"
                                 onClick={async () => {
-                                  await apiFetch(`/api/admin/services/${s.id}/duplicate`, { method: 'POST' }, true);
-                                  notify('Service duplicated (initially hidden).', 'success');
-                                  await Promise.all([loadAllAdminData(), refreshBootstrap()]);
+                                  try {
+                                    await apiFetch(`/api/admin/services/${s.id}/duplicate`, { method: 'POST' }, true);
+                                    notify('Service duplicated (initially hidden).', 'success');
+                                    await Promise.all([loadAllAdminData(), refreshBootstrap()]);
+                                  } catch (err: unknown) {
+                                    notify(err instanceof Error ? err.message : 'Failed to duplicate service.', 'error');
+                                  }
                                 }}
                                 title="Duplicate Service"
                                 className="cursor-pointer hover:scale-105 transition-transform"
@@ -1860,15 +1928,19 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                                   });
                                   setSvcModalOpen(true);
                                 }}
-                                className="px-2.5 py-1 border border-slate-200/80 dark:border-white/10 rounded-[10px] hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 cursor-pointer font-semibold"
+                                className="ios-glass-btn-secondary px-2.5 py-1 rounded-[10px] text-slate-700 dark:text-slate-200 cursor-pointer font-semibold"
                               >
                                 Edit
                               </button>
                               <button
                                 type="button"
                                 onClick={async () => {
-                                  await apiFetch(`/api/admin/services/${s.id}`, { method: 'DELETE' }, true);
-                                  await Promise.all([loadAllAdminData(), refreshBootstrap()]);
+                                  try {
+                                    await apiFetch(`/api/admin/services/${s.id}`, { method: 'DELETE' }, true);
+                                    await Promise.all([loadAllAdminData(), refreshBootstrap()]);
+                                  } catch (err: unknown) {
+                                    notify(err instanceof Error ? err.message : 'Failed to delete service.', 'error');
+                                  }
                                 }}
                                 title="Delete Service"
                                 className="cursor-pointer hover:scale-105 transition-transform"
@@ -2193,19 +2265,19 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                     notify(err instanceof Error ? err.message : 'Failed to add provider.', 'error');
                   }
                 }}
-                className="ios-glass-card rounded-[14px] p-5 space-y-4"
+                className="ios-glass-card ios-soft-glow rounded-[14px] p-5 space-y-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 className="text-sm font-bold font-display text-slate-900 dark:text-white">
-                      Connect External SMM Provider (Multi-Provider API v2)
+                      Connect SMM Provider
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Automatically fetches and merges provider services into your catalog with percentage or fixed profit markup and minimum profit floor.
+                      Auto-imports provider services with markup and minimum profit floor.
                     </p>
                   </div>
                   <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 px-3 py-1 rounded-[10px]">
-                    Default 50% = +$0.005 profit per $0.01 cost
+                    50% default (+$0.005 / $0.01)
                   </span>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
@@ -2291,7 +2363,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                 </div>
               </form>
 
-              <div className="ios-glass-card rounded-[14px] overflow-hidden">
+              <div className="ios-glass-card ios-soft-glow rounded-[14px] overflow-hidden">
                 <div className="px-5 py-3.5 border-b border-slate-200/70 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">
                     Connected Providers ({providers.length})
@@ -2349,7 +2421,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                               priority: String(p.priority ?? 1),
                             })
                           }
-                          className="px-2.5 py-1.5 border border-slate-200 dark:border-white/15 rounded-[10px] hover:border-emerald-500 text-slate-700 dark:text-slate-200 font-semibold cursor-pointer"
+                          className="ios-glass-btn-secondary px-2.5 py-1.5 rounded-[10px] text-slate-700 dark:text-slate-200 font-semibold cursor-pointer"
                         >
                           Edit
                         </button>
@@ -2368,7 +2440,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                               notify(err instanceof Error ? err.message : 'Test failed.', 'error');
                             }
                           }}
-                          className="pl-1.5 pr-2.5 py-1 border border-slate-200 dark:border-white/15 rounded-[10px] hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 cursor-pointer inline-flex items-center gap-1.5"
+                          className="ios-glass-btn-secondary pl-1.5 pr-2.5 py-1 rounded-[10px] text-slate-700 dark:text-slate-200 cursor-pointer inline-flex items-center gap-1.5"
                         >
                           <IosGlassIcon name="pulse" size="xs" tone="emerald" /> Test
                         </button>
@@ -2422,8 +2494,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                         <button
                           type="button"
                           onClick={async () => {
-                            await apiFetch(`/api/admin/providers/${p.id}`, { method: 'DELETE' }, true);
-                            await Promise.all([loadAllAdminData(), refreshBootstrap()]);
+                            try {
+                              await apiFetch(`/api/admin/providers/${p.id}`, { method: 'DELETE' }, true);
+                              await Promise.all([loadAllAdminData(), refreshBootstrap()]);
+                            } catch (err: unknown) {
+                              notify(err instanceof Error ? err.message : 'Failed to delete provider.', 'error');
+                            }
                           }}
                           title="Delete Provider"
                           className="cursor-pointer hover:scale-105 transition-transform"
@@ -2586,7 +2662,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
               )}
 
               {importProviderId !== null && (
-                <div className="ios-glass-card rounded-[14px] p-5 space-y-4">
+                <div className="ios-glass-card ios-soft-glow rounded-[14px] p-5 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <h4 className="text-sm font-bold text-slate-900 dark:text-white">
                       Import Synced Provider Services ({importCatalog.length})
@@ -2613,21 +2689,25 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                       <button
                         type="button"
                         onClick={async () => {
-                          const res = await apiFetch<{ imported: number }>(
-                            `/api/admin/providers/${importProviderId}/import-services`,
-                            {
-                              method: 'POST',
-                              body: JSON.stringify({
-                                externalServiceIds: importSelectedExtIds,
-                                categoryId: importCategoryId,
-                                markupPercent: Number(importMarkup),
-                              }),
-                            },
-                            true,
-                          );
-                          notify(`Imported ${res.imported} services.`, 'success');
-                          setImportProviderId(null);
-                          await Promise.all([loadAllAdminData(), refreshBootstrap()]);
+                          try {
+                            const res = await apiFetch<{ imported: number }>(
+                              `/api/admin/providers/${importProviderId}/import-services`,
+                              {
+                                method: 'POST',
+                                body: JSON.stringify({
+                                  externalServiceIds: importSelectedExtIds,
+                                  categoryId: importCategoryId,
+                                  markupPercent: Number(importMarkup),
+                                }),
+                              },
+                              true,
+                            );
+                            notify(`Imported ${res.imported} services.`, 'success');
+                            setImportProviderId(null);
+                            await Promise.all([loadAllAdminData(), refreshBootstrap()]);
+                          } catch (err: unknown) {
+                            notify(err instanceof Error ? err.message : 'Failed to import services.', 'error');
+                          }
                         }}
                         className={`px-3.5 py-2 text-xs ${primaryBtnCls}`}
                       >
@@ -2662,7 +2742,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                 </div>
               )}
 
-              <div className="ios-glass-card rounded-[14px] p-5 space-y-2">
+              <div className="ios-glass-card ios-soft-glow rounded-[14px] p-5 space-y-2">
                 <h4 className="text-sm font-bold text-slate-900 dark:text-white">Provider API Logs</h4>
                 <div className="max-h-40 overflow-y-auto divide-y divide-slate-200/70 dark:divide-white/10 text-xs">
                   {providerLogs.map((l) => (
@@ -2683,31 +2763,31 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
               {/* Gateway Payment Statistics Strip */}
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-                <div className="ios-glass-card rounded-[14px] p-4">
+                <div className="ios-glass-card ios-soft-glow rounded-[14px] p-4">
                   <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Total Payments</div>
                   <div className="text-xl font-bold font-mono text-slate-900 dark:text-white mt-0.5">
                     {finance.gatewayStats?.totalPayments ?? finance.deposits.length}
                   </div>
                 </div>
-                <div className="ios-glass-card rounded-[14px] p-4">
+                <div className="ios-glass-card ios-soft-glow rounded-[14px] p-4">
                   <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Successful</div>
                   <div className="text-xl font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-0.5">
                     {finance.gatewayStats?.successfulPayments ?? 0}
                   </div>
                 </div>
-                <div className="ios-glass-card rounded-[14px] p-4">
+                <div className="ios-glass-card ios-soft-glow rounded-[14px] p-4">
                   <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Pending Review</div>
                   <div className="text-xl font-bold font-mono text-amber-600 dark:text-amber-400 mt-0.5">
                     {finance.gatewayStats?.pendingPayments ?? 0}
                   </div>
                 </div>
-                <div className="ios-glass-card rounded-[14px] p-4">
+                <div className="ios-glass-card ios-soft-glow rounded-[14px] p-4">
                   <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Rejected / Failed</div>
                   <div className="text-xl font-bold font-mono text-rose-600 dark:text-rose-400 mt-0.5">
                     {finance.gatewayStats?.failedPayments ?? 0}
                   </div>
                 </div>
-                <div className="col-span-2 sm:col-span-1 ios-glass-card rounded-[14px] p-4">
+                <div className="col-span-2 sm:col-span-1 ios-glass-card ios-soft-glow rounded-[14px] p-4">
                   <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Approved Volume</div>
                   <div className="text-xl font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-0.5">
                     {formatMoney(finance.gatewayStats?.totalApprovedVolume ?? 0, 2)}
@@ -2715,7 +2795,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                 </div>
               </div>
 
-              <div className="ios-glass-card rounded-[14px] overflow-hidden">
+              <div className="ios-glass-card ios-soft-glow rounded-[14px] overflow-hidden">
                 <div className="px-5 py-4 border-b border-slate-200/70 dark:border-white/10">
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">
                     Real Deposit Verification Queue
@@ -2767,9 +2847,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                                 <button
                                   type="button"
                                   onClick={async () => {
-                                    await apiFetch(`/api/admin/deposits/${d.id}/approve`, { method: 'POST' }, true);
-                                    notify(`Deposit ${d.referenceCode} verified & credited.`, 'success');
-                                    await loadAllAdminData();
+                                    try {
+                                      await apiFetch(`/api/admin/deposits/${d.id}/approve`, { method: 'POST' }, true);
+                                      notify(`Deposit ${d.referenceCode} verified & credited.`, 'success');
+                                      await loadAllAdminData();
+                                    } catch (err: unknown) {
+                                      notify(err instanceof Error ? err.message : 'Failed to approve deposit.', 'error');
+                                    }
                                   }}
                                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs ${primaryBtnCls}`}
                                 >
@@ -2800,7 +2884,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="ios-glass-card rounded-[14px] p-5 space-y-3">
+                <div className="ios-glass-card ios-soft-glow rounded-[14px] p-5 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="text-sm font-bold font-display text-slate-900 dark:text-white">
                       Dynamic Payment Gateways ({finance.gateways.length})
@@ -2912,19 +2996,23 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                                 });
                                 setGatewayModalOpen(true);
                               }}
-                              className="px-2.5 py-1 rounded-[10px] border border-slate-200 dark:border-white/15 bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-200 font-semibold cursor-pointer hover:border-emerald-500"
+                              className="ios-glass-btn-secondary px-2.5 py-1 rounded-[10px] text-slate-700 dark:text-slate-200 font-semibold cursor-pointer"
                             >
                               Configure
                             </button>
                             <button
                               type="button"
                               onClick={async () => {
-                                await apiFetch(
-                                  `/api/admin/gateways/${gw.id}`,
-                                  { method: 'PATCH', body: JSON.stringify({ isActive: !gw.isActive }) },
-                                  true,
-                                );
-                                await Promise.all([loadAllAdminData(), refreshBootstrap()]);
+                                try {
+                                  await apiFetch(
+                                    `/api/admin/gateways/${gw.id}`,
+                                    { method: 'PATCH', body: JSON.stringify({ isActive: !gw.isActive }) },
+                                    true,
+                                  );
+                                  await Promise.all([loadAllAdminData(), refreshBootstrap()]);
+                                } catch (err: unknown) {
+                                  notify(err instanceof Error ? err.message : 'Failed to toggle gateway.', 'error');
+                                }
                               }}
                               className={`px-2.5 py-1 rounded-[10px] border font-semibold cursor-pointer ${
                                 gw.isActive
@@ -2937,13 +3025,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                             <button
                               type="button"
                               onClick={async () => {
-                                const res = await apiFetch<{ message?: string; deactivatedOnly?: boolean }>(
-                                  `/api/admin/gateways/${gw.id}`,
-                                  { method: 'DELETE' },
-                                  true,
-                                );
-                                notify(res.message || 'Gateway removed.', res.deactivatedOnly ? 'info' : 'success');
-                                await Promise.all([loadAllAdminData(), refreshBootstrap()]);
+                                try {
+                                  const res = await apiFetch<{ message?: string; deactivatedOnly?: boolean }>(
+                                    `/api/admin/gateways/${gw.id}`,
+                                    { method: 'DELETE' },
+                                    true,
+                                  );
+                                  notify(res.message || 'Gateway removed.', res.deactivatedOnly ? 'info' : 'success');
+                                  await Promise.all([loadAllAdminData(), refreshBootstrap()]);
+                                } catch (err: unknown) {
+                                  notify(err instanceof Error ? err.message : 'Failed to remove gateway.', 'error');
+                                }
                               }}
                               title="Delete / Deactivate Gateway"
                               className="cursor-pointer hover:scale-105 transition-transform"
@@ -2962,34 +3054,38 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                   </div>
                 </div>
 
-                <div className="ios-glass-card rounded-[14px] p-5 space-y-4">
+                <div className="ios-glass-card ios-soft-glow rounded-[14px] p-5 space-y-4">
                   <h3 className="text-sm font-bold font-display text-slate-900 dark:text-white">
                     Bank Accounts (for Bank Transfer Deposits)
                   </h3>
                   <form
                     onSubmit={async (e) => {
                       e.preventDefault();
-                      await apiFetch(
-                        '/api/admin/bank-accounts',
-                        {
-                          method: 'POST',
-                          body: JSON.stringify({
-                            bankName,
-                            accountName: bankAccName,
-                            accountNumber: bankAccNum,
-                            branchName: bankBranch,
-                            routingCode: bankRouting,
-                          }),
-                        },
-                        true,
-                      );
-                      setBankName('');
-                      setBankAccName('');
-                      setBankAccNum('');
-                      setBankBranch('');
-                      setBankRouting('');
-                      notify('Bank account added.', 'success');
-                      await Promise.all([loadAllAdminData(), refreshBootstrap()]);
+                      try {
+                        await apiFetch(
+                          '/api/admin/bank-accounts',
+                          {
+                            method: 'POST',
+                            body: JSON.stringify({
+                              bankName,
+                              accountName: bankAccName,
+                              accountNumber: bankAccNum,
+                              branchName: bankBranch,
+                              routingCode: bankRouting,
+                            }),
+                          },
+                          true,
+                        );
+                        setBankName('');
+                        setBankAccName('');
+                        setBankAccNum('');
+                        setBankBranch('');
+                        setBankRouting('');
+                        notify('Bank account added.', 'success');
+                        await Promise.all([loadAllAdminData(), refreshBootstrap()]);
+                      } catch (err: unknown) {
+                        notify(err instanceof Error ? err.message : 'Failed to add bank account.', 'error');
+                      }
                     }}
                     className="grid grid-cols-2 gap-2 text-xs"
                   >
@@ -3045,8 +3141,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                         <button
                           type="button"
                           onClick={async () => {
-                            await apiFetch(`/api/admin/bank-accounts/${b.id}`, { method: 'DELETE' }, true);
-                            await loadAllAdminData();
+                            try {
+                              await apiFetch(`/api/admin/bank-accounts/${b.id}`, { method: 'DELETE' }, true);
+                              await loadAllAdminData();
+                            } catch (err: unknown) {
+                              notify(err instanceof Error ? err.message : 'Failed to delete bank account.', 'error');
+                            }
                           }}
                           title="Delete Bank Account"
                           className="cursor-pointer hover:scale-105 transition-transform"
@@ -3060,7 +3160,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
               </div>
 
               {/* Promo & Redeem Codes Manager */}
-              <div className="ios-glass-card rounded-[14px] p-5 space-y-4">
+              <div className="ios-glass-card ios-soft-glow rounded-[14px] p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 className="text-sm font-bold font-display text-slate-900 dark:text-white flex items-center gap-2">
@@ -3068,7 +3168,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                       Promo & Redeem Codes ({(finance.coupons ?? []).length})
                     </h3>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                      Create instant balance vouchers for users to redeem inside Add Funds.
+                      Redeemable balance vouchers for Add Funds.
                     </p>
                   </div>
                 </div>
@@ -3183,12 +3283,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                           <button
                             type="button"
                             onClick={async () => {
-                              await apiFetch(
-                                `/api/admin/coupons/${cp.id}`,
-                                { method: 'PATCH', body: JSON.stringify({ isActive: !active }) },
-                                true,
-                              );
-                              await loadAllAdminData();
+                              try {
+                                await apiFetch(
+                                  `/api/admin/coupons/${cp.id}`,
+                                  { method: 'PATCH', body: JSON.stringify({ isActive: !active }) },
+                                  true,
+                                );
+                                await loadAllAdminData();
+                              } catch (err: unknown) {
+                                notify(err instanceof Error ? err.message : 'Failed to toggle coupon.', 'error');
+                              }
                             }}
                             className={`px-2 py-1 rounded-[8px] text-[11px] font-semibold cursor-pointer ${
                               active
@@ -3201,9 +3305,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                           <button
                             type="button"
                             onClick={async () => {
-                              await apiFetch(`/api/admin/coupons/${cp.id}`, { method: 'DELETE' }, true);
-                              notify(`Coupon ${cp.code} removed.`, 'info');
-                              await loadAllAdminData();
+                              try {
+                                await apiFetch(`/api/admin/coupons/${cp.id}`, { method: 'DELETE' }, true);
+                                notify(`Coupon ${cp.code} removed.`, 'info');
+                                await loadAllAdminData();
+                              } catch (err: unknown) {
+                                notify(err instanceof Error ? err.message : 'Failed to delete coupon.', 'error');
+                              }
                             }}
                             title="Delete Promo Code"
                             className="cursor-pointer hover:scale-105 transition-transform"
@@ -3584,17 +3692,21 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                       <button
                         type="button"
                         onClick={async () => {
-                          await apiFetch(
-                            `/api/admin/deposits/${rejectModalDeposit.id}/reject`,
-                            {
-                              method: 'POST',
-                              body: JSON.stringify({ reason: rejectReasonText }),
-                            },
-                            true,
-                          );
-                          notify(`Deposit ${rejectModalDeposit.referenceCode} rejected.`, 'info');
-                          setRejectModalDeposit(null);
-                          await loadAllAdminData();
+                          try {
+                            await apiFetch(
+                              `/api/admin/deposits/${rejectModalDeposit.id}/reject`,
+                              {
+                                method: 'POST',
+                                body: JSON.stringify({ reason: rejectReasonText }),
+                              },
+                              true,
+                            );
+                            notify(`Deposit ${rejectModalDeposit.referenceCode} rejected.`, 'info');
+                            setRejectModalDeposit(null);
+                            await loadAllAdminData();
+                          } catch (err: unknown) {
+                            notify(err instanceof Error ? err.message : 'Failed to reject deposit.', 'error');
+                          }
                         }}
                         className="px-4 py-2 text-xs bg-rose-600 text-white font-semibold rounded-[10px] cursor-pointer"
                       >
@@ -3634,7 +3746,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
 
           {/* 7. CHILD PANELS MANAGEMENT */}
           {tab === 'child-panels' && (
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="ios-glass-card rounded-[14px] overflow-hidden">
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="ios-glass-card ios-soft-glow rounded-[14px] overflow-hidden">
               <div className="px-5 py-4 border-b border-slate-200/70 dark:border-white/10">
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">
                   White-Label Child Panels ({adminChildPanels.length})
@@ -3669,12 +3781,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                             <button
                               type="button"
                               onClick={async () => {
-                                await apiFetch(
-                                  `/api/admin/child-panels/${p.id}`,
-                                  { method: 'PATCH', body: JSON.stringify({ status: 'active', notes: 'DNS verified & provisioned.' }) },
-                                  true,
-                                );
-                                await loadAllAdminData();
+                                try {
+                                  await apiFetch(
+                                    `/api/admin/child-panels/${p.id}`,
+                                    { method: 'PATCH', body: JSON.stringify({ status: 'active', notes: 'DNS verified & provisioned.' }) },
+                                    true,
+                                  );
+                                  await loadAllAdminData();
+                                } catch (err: unknown) {
+                                  notify(err instanceof Error ? err.message : 'Failed to activate panel.', 'error');
+                                }
                               }}
                               className={`px-3 py-1.5 text-xs ${primaryBtnCls}`}
                             >
@@ -3684,12 +3800,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                               <button
                                 type="button"
                                 onClick={async () => {
-                                  await apiFetch(
-                                    `/api/admin/child-panels/${p.id}`,
-                                    { method: 'PATCH', body: JSON.stringify({ status: 'rejected', notes: 'DNS validation rejected; fee refunded.' }) },
-                                    true,
-                                  );
-                                  await loadAllAdminData();
+                                  try {
+                                    await apiFetch(
+                                      `/api/admin/child-panels/${p.id}`,
+                                      { method: 'PATCH', body: JSON.stringify({ status: 'rejected', notes: 'DNS validation rejected; fee refunded.' }) },
+                                      true,
+                                    );
+                                    await loadAllAdminData();
+                                  } catch (err: unknown) {
+                                    notify(err instanceof Error ? err.message : 'Failed to reject panel.', 'error');
+                                  }
                                 }}
                                 className="px-2.5 py-1.5 border border-rose-500/30 text-rose-600 dark:text-rose-400 font-semibold rounded-[10px] cursor-pointer"
                               >
@@ -3716,7 +3836,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
           {/* 8. SUPPORT DESK */}
           {tab === 'tickets' && (
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-5 ios-glass-card rounded-[14px] overflow-hidden h-fit">
+              <div className="lg:col-span-5 ios-glass-card ios-soft-glow rounded-[14px] overflow-hidden h-fit">
                 <div className="px-5 py-3.5 border-b border-slate-200/70 dark:border-white/10">
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">
                     All Support Tickets ({adminTickets.length})
@@ -3728,12 +3848,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                       key={t.id}
                       type="button"
                       onClick={async () => {
-                        const res = await apiFetch<{ ticket: TicketItem; messages: TicketMessageItem[] }>(
-                          `/api/admin/tickets/${t.id}`,
-                          {},
-                          true,
-                        );
-                        setActiveAdminTicket(res);
+                        try {
+                          const res = await apiFetch<{ ticket: TicketItem; messages: TicketMessageItem[] }>(
+                            `/api/admin/tickets/${t.id}`,
+                            {},
+                            true,
+                          );
+                          setActiveAdminTicket(res);
+                        } catch (err: unknown) {
+                          notify(err instanceof Error ? err.message : 'Failed to open ticket.', 'error');
+                        }
                       }}
                       className="w-full p-4 text-left hover:bg-slate-50/70 dark:hover:bg-white/[0.04] flex justify-between items-center text-xs cursor-pointer transition-colors"
                     >
@@ -3751,7 +3875,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
 
               <div className="lg:col-span-7">
                 {activeAdminTicket ? (
-                  <div className="ios-glass-card rounded-[14px] p-6 space-y-4">
+                  <div className="ios-glass-card ios-soft-glow rounded-[14px] p-6 space-y-4">
                     <div className="flex justify-between items-center border-b border-slate-200/70 dark:border-white/10 pb-3">
                       <h3 className="text-base font-bold text-slate-900 dark:text-white">
                         {activeAdminTicket.ticket.ticketNumber} — {activeAdminTicket.ticket.subject}
@@ -3785,22 +3909,26 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                     <form
                       onSubmit={async (e) => {
                         e.preventDefault();
-                        await apiFetch(
-                          `/api/admin/tickets/${activeAdminTicket.ticket.id}/reply`,
-                          {
-                            method: 'POST',
-                            body: JSON.stringify({ message: adminReplyText, status: adminReplyStatus }),
-                          },
-                          true,
-                        );
-                        setAdminReplyText('');
-                        const res = await apiFetch<{ ticket: TicketItem; messages: TicketMessageItem[] }>(
-                          `/api/admin/tickets/${activeAdminTicket.ticket.id}`,
-                          {},
-                          true,
-                        );
-                        setActiveAdminTicket(res);
-                        await loadAllAdminData();
+                        try {
+                          await apiFetch(
+                            `/api/admin/tickets/${activeAdminTicket.ticket.id}/reply`,
+                            {
+                              method: 'POST',
+                              body: JSON.stringify({ message: adminReplyText, status: adminReplyStatus }),
+                            },
+                            true,
+                          );
+                          setAdminReplyText('');
+                          const res = await apiFetch<{ ticket: TicketItem; messages: TicketMessageItem[] }>(
+                            `/api/admin/tickets/${activeAdminTicket.ticket.id}`,
+                            {},
+                            true,
+                          );
+                          setActiveAdminTicket(res);
+                          await loadAllAdminData();
+                        } catch (err: unknown) {
+                          notify(err instanceof Error ? err.message : 'Failed to send reply.', 'error');
+                        }
                       }}
                       className="flex flex-wrap gap-2"
                     >
@@ -3826,7 +3954,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToUser }) => {
                     </form>
                   </div>
                 ) : (
-                  <div className="ios-glass-card rounded-[14px] p-12 text-center text-xs text-slate-500 dark:text-slate-400">
+                  <div className="ios-glass-card ios-soft-glow rounded-[14px] p-12 text-center text-xs text-slate-500 dark:text-slate-400">
                     Select a support ticket to inspect & respond.
                   </div>
                 )}

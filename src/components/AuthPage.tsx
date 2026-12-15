@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Check, CheckCircle2, Eye, EyeOff, Headphones, Loader2, RefreshCw, ShieldAlert, ShieldCheck, Zap } from 'lucide-react';
+import { ArrowLeft, Check, Eye, EyeOff, Headphones, Loader2, RefreshCw, ShieldAlert, ShieldCheck, Zap } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
 import { apiFetch } from '../lib/apiClient.ts';
 import { BrandGlassIcon, IosBrandMark, IosGlassIcon } from './IosIcons.tsx';
@@ -50,7 +50,6 @@ export const AuthPage: React.FC<AuthPageProps> = ({
   const [fullName, setFullName] = useState('');
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
   const [regPassword, setRegPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [referralCode, setReferralCode] = useState('');
@@ -169,8 +168,6 @@ export const AuthPage: React.FC<AuthPageProps> = ({
         username,
         email,
         password: regPassword,
-        fullName,
-        phone,
         referralCode,
         captchaId: captchaChallenge?.challengeId,
         captchaAnswer: captchaToken,
@@ -268,7 +265,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
     if (!captchaEnabled) return null;
     return (
       <div
-        className={`p-3 rounded-[16px] border transition-all flex items-center justify-between gap-3 ${
+        className={`p-3 rounded-[16px] border transition-all flex items-center justify-between gap-3 ios-soft-glow ${
           captchaState === 'verified'
             ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-500/40'
             : captchaState === 'failed'
@@ -354,7 +351,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
             type="button"
             onClick={toggleDarkMode}
             aria-label="Toggle Light/Dark Theme"
-            className="p-2 rounded-[12px] bg-white/80 dark:bg-[#111827]/80 border border-slate-200 dark:border-white/10 hover:scale-105 transition-all cursor-pointer"
+            className="p-2 rounded-[12px] ios-glass-btn-secondary hover:scale-105 cursor-pointer"
           >
             <IosGlassIcon
               name={darkMode ? 'sun' : 'moon'}
@@ -366,7 +363,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
           <button
             type="button"
             onClick={onBackHome}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-[12px] bg-white/90 dark:bg-[#111827]/90 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 hover:border-emerald-500 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-[12px] ios-glass-btn-secondary cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Home
           </button>
@@ -377,49 +374,45 @@ export const AuthPage: React.FC<AuthPageProps> = ({
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-4 lg:py-8 flex items-center justify-center">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           {/* Desktop Left Column: Brand Value Prop + Standing Specialist Character */}
-          <div className="hidden lg:flex lg:col-span-6 flex-col justify-between min-h-[580px] relative pr-4">
-            <div className="space-y-6 pt-6 max-w-lg relative z-10 animate-smm-fade-up">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[12px] bg-emerald-100/80 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
-                <CheckCircle2 className="w-3.5 h-3.5" /> Enterprise SMM Automation Platform
-              </div>
-
+          <div className="hidden lg:flex lg:col-span-6 flex-col justify-between min-h-[560px] relative pr-4">
+            <div className="space-y-5 pt-8 max-w-lg relative z-10 animate-smm-fade-up">
               <h1 className="text-4xl xl:text-[2.85rem] font-bold font-display text-slate-900 dark:text-white leading-[1.1] tracking-tight">
                 Grow your social presence,{' '}
                 <span className="text-emerald-600 dark:text-emerald-400">smarter.</span>
               </h1>
 
               <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                Access wholesale social growth packages, real-time API v2 order tracking, and instant verified deposits across bKash, Nagad, Rocket & global gateways.
+                Wholesale social growth, real-time order tracking, and instant verified deposits.
               </p>
 
               <div className="grid grid-cols-1 gap-3 pt-2 max-w-sm">
-                <div className="ios-glass-card rounded-[14px] px-4 py-3 flex items-center gap-3">
+                <div className="ios-glass-card ios-soft-glow rounded-[16px] px-4 py-3 flex items-center gap-3">
                   <div className="w-9 h-9 rounded-[10px] bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                     <Zap className="w-4 h-4" />
                   </div>
                   <div>
                     <div className="text-xs font-bold text-slate-900 dark:text-white">Fast Automated Delivery</div>
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400">Instant start & live remains syncing</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400">Instant start & live sync</div>
                   </div>
                 </div>
 
-                <div className="ios-glass-card rounded-[14px] px-4 py-3 flex items-center gap-3">
+                <div className="ios-glass-card ios-soft-glow rounded-[16px] px-4 py-3 flex items-center gap-3">
                   <div className="w-9 h-9 rounded-[10px] bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-slate-900 dark:text-white">Verified Secure Payments</div>
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400">bKash, Nagad, Rocket & auto webhooks</div>
+                    <div className="text-xs font-bold text-slate-900 dark:text-white">Verified Payments</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400">bKash, Nagad, Rocket & auto checkout</div>
                   </div>
                 </div>
 
-                <div className="ios-glass-card rounded-[14px] px-4 py-3 flex items-center gap-3">
+                <div className="ios-glass-card ios-soft-glow rounded-[16px] px-4 py-3 flex items-center gap-3">
                   <div className="w-9 h-9 rounded-[10px] bg-orange-50 dark:bg-orange-500/15 text-orange-600 dark:text-orange-400 flex items-center justify-center shrink-0">
                     <Headphones className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-slate-900 dark:text-white">24/7 Priority Support</div>
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400">Direct ticket desk & 1-tap order refills</div>
+                    <div className="text-xs font-bold text-slate-900 dark:text-white">24/7 Support Desk</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400">Live tickets & 1-tap refills</div>
                   </div>
                 </div>
               </div>
@@ -455,20 +448,20 @@ export const AuthPage: React.FC<AuthPageProps> = ({
             </div>
 
             {/* Dedicated Full-Page Form Card */}
-            <div className="ios-glass-card rounded-[20px] p-6 sm:p-8 relative z-20 shadow-xl space-y-5 animate-smm-fade-up">
+            <div className="ios-glass-card ios-soft-glow rounded-[22px] p-6 sm:p-8 relative z-20 space-y-5 animate-smm-fade-up">
               {/* Heading */}
               <div className="text-center sm:text-left space-y-1">
                 <h2 className="text-xl sm:text-2xl font-bold font-display text-slate-900 dark:text-white">
                   {mode === 'login' && `Sign In to ${siteName}`}
-                  {mode === 'register' && 'Create Your Account'}
+                  {mode === 'register' && 'Create Account'}
                   {mode === 'forgot' && 'Reset Password'}
                   {mode === 'claim-admin' && 'Owner Admin Setup'}
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  {mode === 'login' && 'Enter your credentials to access your dashboard & wallet'}
-                  {mode === 'register' && 'Join thousands of marketers scaling campaigns daily'}
-                  {mode === 'forgot' && 'Recover access safely using a verified reset token'}
-                  {mode === 'claim-admin' && 'Initialize the single Master Owner Administrator account'}
+                  {mode === 'login' && 'Sign in to access your dashboard & wallet.'}
+                  {mode === 'register' && 'Get started in seconds with email or Google.'}
+                  {mode === 'forgot' && 'Enter your email to receive a reset token.'}
+                  {mode === 'claim-admin' && 'Initialize the single Owner Administrator account.'}
                 </p>
               </div>
 
@@ -532,7 +525,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                     type="button"
                     disabled={busy}
                     onClick={handleGoogle}
-                    className="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 bg-white dark:bg-[#16202C] border border-slate-200 dark:border-white/10 rounded-[12px] text-sm font-semibold text-slate-800 dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.06] transition-all disabled:opacity-50 cursor-pointer shadow-2xs"
+                    className="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 ios-glass-btn-secondary rounded-[14px] text-sm font-semibold disabled:opacity-50 cursor-pointer"
                   >
                     <BrandGlassIcon name="google" alt="Google" size="xs" tone="glass" />
                     Continue with Google
@@ -540,7 +533,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
 
                   <div className="relative flex py-0.5 items-center">
                     <div className="grow border-t border-slate-200 dark:border-white/10" />
-                    <span className="shrink mx-3 text-[11px] font-medium text-slate-400">or sign in with credentials</span>
+                    <span className="shrink mx-3 text-[11px] font-medium text-slate-400">or</span>
                     <div className="grow border-t border-slate-200 dark:border-white/10" />
                   </div>
 
@@ -607,7 +600,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                     <button
                       type="submit"
                       disabled={busy}
-                      className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-sm font-semibold rounded-[12px] transition-all disabled:opacity-50 cursor-pointer shadow-md shadow-emerald-600/20"
+                      className="w-full flex items-center justify-center gap-2 py-3 px-4 ios-glass-btn text-white text-sm font-semibold rounded-[14px] disabled:opacity-50 cursor-pointer"
                     >
                       <IosGlassIcon name="login_user" size="xs" surface="dark" />
                       {busy ? 'Signing in...' : 'Sign In'}
@@ -636,7 +629,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                     type="button"
                     disabled={busy}
                     onClick={handleGoogle}
-                    className="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 bg-white dark:bg-[#16202C] border border-slate-200 dark:border-white/10 rounded-[12px] text-sm font-semibold text-slate-800 dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.06] transition-all disabled:opacity-50 cursor-pointer shadow-2xs"
+                    className="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 ios-glass-btn-secondary rounded-[14px] text-sm font-semibold disabled:opacity-50 cursor-pointer"
                   >
                     <BrandGlassIcon name="google" alt="Google" size="xs" tone="glass" />
                     Sign Up with Google
@@ -644,17 +637,6 @@ export const AuthPage: React.FC<AuthPageProps> = ({
 
                   <form onSubmit={handleRegister} className="space-y-3">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div>
-                        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Full Name</label>
-                        <input
-                          type="text"
-                          required
-                          value={fullName}
-                          onChange={(e) => setFullName(e.target.value)}
-                          placeholder="Rafsan Ahmed"
-                          className={inputCls}
-                        />
-                      </div>
                       <div>
                         <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Username</label>
                         <input
@@ -667,9 +649,6 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                           className={inputCls}
                         />
                       </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Email Address</label>
                         <input
@@ -677,17 +656,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                           required
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          placeholder="rafsan@agency.com"
-                          className={inputCls}
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Phone (Optional)</label>
-                        <input
-                          type="tel"
-                          value={phone}
-                          onChange={(e) => setPhone(e.target.value)}
-                          placeholder="+8801XXXXXXXXX"
+                          placeholder="you@domain.com"
                           className={inputCls}
                         />
                       </div>
@@ -806,7 +775,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                     <button
                       type="submit"
                       disabled={busy}
-                      className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-sm font-semibold rounded-[12px] transition-all disabled:opacity-50 cursor-pointer shadow-md shadow-emerald-600/20"
+                      className="w-full flex items-center justify-center gap-2 py-3 px-4 ios-glass-btn text-white text-sm font-semibold rounded-[14px] disabled:opacity-50 cursor-pointer"
                     >
                       <IosGlassIcon name="user_plus" size="xs" surface="dark" />
                       {busy ? 'Creating account...' : 'Create Account'}
@@ -894,7 +863,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                   <button
                     type="submit"
                     disabled={busy}
-                    className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-[12px] transition-all disabled:opacity-50 cursor-pointer shadow-md shadow-emerald-600/20"
+                    className="w-full flex items-center justify-center gap-2 py-3 px-4 ios-glass-btn text-white text-sm font-semibold rounded-[14px] disabled:opacity-50 cursor-pointer"
                   >
                     <IosGlassIcon name="shield_check" size="xs" surface="dark" />
                     {busy ? 'Initializing...' : 'Initialize Owner Admin'}
@@ -920,7 +889,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                       <button
                         type="submit"
                         disabled={busy}
-                        className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-[12px] transition-all cursor-pointer shadow-md shadow-emerald-600/20"
+                        className="w-full flex items-center justify-center gap-2 py-3 px-4 ios-glass-btn text-white text-sm font-semibold rounded-[14px] cursor-pointer"
                       >
                         <IosGlassIcon name="lock_star" size="xs" surface="dark" />
                         {busy ? 'Generating code...' : 'Send Reset Token'}
@@ -968,7 +937,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                       <button
                         type="submit"
                         disabled={busy}
-                        className="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-[12px] transition-all cursor-pointer shadow-md shadow-emerald-600/20"
+                        className="w-full py-3 px-4 ios-glass-btn text-white text-sm font-semibold rounded-[14px] cursor-pointer"
                       >
                         {busy ? 'Updating...' : 'Update Password'}
                       </button>

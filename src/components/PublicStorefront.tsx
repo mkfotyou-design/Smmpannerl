@@ -188,7 +188,7 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenConsole()}
-                className="px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-[12px] transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
+                className="px-4 py-2 text-xs font-semibold text-white ios-glass-btn rounded-[12px] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Dashboard ({formatMoney(user.balance)})
               </button>
@@ -197,14 +197,14 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenAuth('login')}
-                  className="px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/15 bg-white dark:bg-[#111827] hover:bg-slate-50 dark:hover:bg-white/10 rounded-[12px] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="px-3.5 py-2 text-xs font-semibold ios-glass-btn-secondary rounded-[12px] whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Login
                 </button>
                 <button
                   type="button"
                   onClick={() => onOpenAuth('register')}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-[12px] transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
+                  className="px-4 py-2 text-xs font-semibold text-white ios-glass-btn rounded-[12px] whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Register
                 </button>
@@ -296,7 +296,7 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
                       className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl font-normal"
                     >
                       {bootstrap?.settings?.site_description ||
-                        'High-velocity SMM automation, wholesale reseller pricing, real-time API fulfillment, and verified wallet top-ups across every major network.'}
+                        'Wholesale social growth, live order sync, and instant verified deposits.'}
                     </motion.p>
 
                     <motion.div
@@ -308,7 +308,7 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
                       <button
                         type="button"
                         onClick={() => (user ? onOpenConsole() : onOpenAuth('register'))}
-                        className="inline-flex items-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] rounded-[14px] shadow-lg shadow-emerald-600/25 transition-all cursor-pointer"
+                        className="inline-flex items-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-white ios-glass-btn rounded-[14px] cursor-pointer"
                       >
                         {user ? 'Open My Console' : 'Start Growing Free'}
                         <ArrowRight className="w-4 h-4" />
@@ -316,7 +316,7 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
                       <button
                         type="button"
                         onClick={() => openServicesBox('All')}
-                        className="inline-flex items-center gap-2.5 px-5 py-3.5 text-sm font-semibold text-slate-800 dark:text-white ios-glass-card rounded-[14px] hover:border-emerald-500 transition-all cursor-pointer"
+                        className="inline-flex items-center gap-2.5 px-5 py-3.5 text-sm font-semibold ios-glass-btn-secondary ios-soft-glow rounded-[14px] cursor-pointer"
                       >
                         <IosGlassIcon name="sparkles" size="xs" tone="emerald" />
                         Explore Services Box
@@ -340,13 +340,13 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
                       className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs font-semibold text-slate-600 dark:text-slate-300"
                     >
                       <span className="inline-flex items-center gap-2">
-                        <IosGlassIcon name="zap_sparkle" size="xs" tone="amber" /> Instant API Dispatch
+                        <IosGlassIcon name="zap_sparkle" size="xs" tone="amber" /> Instant Dispatch
                       </span>
                       <span className="inline-flex items-center gap-2">
-                        <IosGlassIcon name="star_refresh" size="xs" tone="emerald" /> 1-Tap Refill Guarantee
+                        <IosGlassIcon name="star_refresh" size="xs" tone="emerald" /> 1-Tap Refills
                       </span>
                       <span className="inline-flex items-center gap-2">
-                        <IosGlassIcon name="shield_check" size="xs" tone="emerald" /> Verified TrxID Billing
+                        <IosGlassIcon name="shield_check" size="xs" tone="emerald" /> Verified Billing
                       </span>
                     </motion.div>
                   </div>
@@ -384,20 +384,20 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
                     </div>
 
                     {/* Crisp Squircle Live Network Coverage Card */}
-                    <div className="ios-glass-card rounded-[22px] p-5 sm:p-7 relative z-10">
+                    <div className="ios-glass-card ios-soft-glow rounded-[22px] p-5 sm:p-7 relative z-10">
                       <div className="flex items-center justify-between gap-3 mb-6">
                         <div>
                           <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                            LIVE NETWORK COVERAGE
+                            LIVE NETWORKS
                           </div>
                           <div className="text-base sm:text-lg font-bold font-display text-slate-900 dark:text-white">
-                            Multi-Platform Delivery Velocity
+                            Platform Delivery Speed
                           </div>
                         </div>
                         <button
                           type="button"
                           onClick={() => openServicesBox('All')}
-                          className="px-3.5 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-[14px] shadow-sm cursor-pointer transition-colors shrink-0"
+                          className="px-3.5 py-2 text-xs font-semibold text-white ios-glass-btn rounded-[14px] cursor-pointer shrink-0"
                         >
                           {services.length} Services →
                         </button>
@@ -488,7 +488,7 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.3, delay: idx * 0.05 }}
-                      className="ios-glass-card rounded-[20px] p-5 flex items-center gap-4 hover:-translate-y-0.5 transition-transform"
+                      className="ios-glass-card ios-soft-glow rounded-[20px] p-5 flex items-center gap-4 hover:-translate-y-0.5 transition-transform"
                     >
                       <IosGlassIcon name={stat.icon} alt={stat.label} size="lg" tone={stat.tone} />
                       <div>
@@ -511,13 +511,13 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
                     Popular Networks
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-                    Tap any network icon to browse live packages inside the Services Explorer
+                    Select a network to browse live services.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => openServicesBox('All')}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-[14px] shadow-sm cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white ios-glass-btn rounded-[14px] cursor-pointer"
                 >
                   Open Services Box <ArrowRight className="w-3.5 h-3.5" />
                 </button>
@@ -529,7 +529,7 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
                     key={plat.name}
                     type="button"
                     onClick={() => openServicesBox(plat.name)}
-                    className={`ios-glass-card rounded-[22px] aspect-[5/4] p-4 flex flex-col items-center justify-center gap-3 hover:shadow-lg transition-all cursor-pointer group ${plat.accent}`}
+                    className={`ios-glass-card ios-soft-glow rounded-[22px] aspect-[5/4] p-4 flex flex-col items-center justify-center gap-3 transition-all cursor-pointer group ${plat.accent}`}
                   >
                     <div className="group-hover:scale-110 transition-transform duration-150">
                       <PlatformLogo platform={plat.name} size="xl" />
@@ -543,12 +543,12 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
             {/* How It Works */}
             <section className="border-y border-slate-200 dark:border-white/10 bg-white dark:bg-[#0D131A] py-14">
               <div className="max-w-7xl mx-auto px-4 sm:px-6">
-                <div className="text-center max-w-2xl mx-auto mb-10">
+                <div className="text-center max-w-xl mx-auto mb-10">
                   <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display">
                     How {siteName} Works
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5">
-                    Four streamlined stages engineered for wholesale velocity, real billing verification, and 1-tap refills.
+                    Four simple steps from sign up to delivery.
                   </p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -559,32 +559,32 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
                         icon: 'user_plus',
                         tone: 'emerald',
                         title: 'Create Account',
-                        desc: 'Register with email, username, or 1-tap Google Sign-In in seconds.',
+                        desc: 'Sign up with email or Google in seconds.',
                       },
                       {
                         step: '02',
                         icon: 'wallet',
                         tone: 'amber',
-                        title: 'Add Real Funds',
-                        desc: 'Deposit via bKash, Nagad, Rocket, or online checkout with verified TrxID.',
+                        title: 'Add Funds',
+                        desc: 'Deposit via bKash, Nagad, Rocket, or online checkout.',
                       },
                       {
                         step: '03',
                         icon: 'zap_sparkle',
                         tone: 'emerald',
-                        title: 'Launch Campaign',
-                        desc: 'Pick any service inside our inline selector and launch Single, Mass, or Drip-Feed.',
+                        title: 'Place Order',
+                        desc: 'Pick a service, paste your link, and submit.',
                       },
                       {
                         step: '04',
                         icon: 'star_refresh',
                         tone: 'emerald',
                         title: 'Track & Refill',
-                        desc: 'Monitor real-time delivery counts and request instant 1-click refills anytime.',
+                        desc: 'Monitor live progress with 1-tap refill support.',
                       },
                     ] as Array<{ step: string; icon: IosIconName; tone: GlassTone; title: string; desc: string }>
                   ).map((item) => (
-                    <div key={item.step} className="ios-glass-card rounded-[16px] p-6 space-y-3.5">
+                    <div key={item.step} className="ios-glass-card ios-soft-glow rounded-[18px] p-6 space-y-3.5">
                       <div className="flex items-center justify-between">
                         <IosGlassIcon name={item.icon} alt={item.title} size="lg" tone={item.tone} />
                         <span className="text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400">
@@ -607,18 +607,18 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
                     Live Service Rates
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-                    Direct catalog pricing per 1,000 units — click any service or open the full explorer box
+                    Transparent catalog pricing per 1,000 units.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => openServicesBox('All')}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-emerald-700 dark:text-emerald-400 ios-glass-card rounded-[12px] hover:border-emerald-500 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold ios-glass-btn-secondary ios-soft-glow rounded-[12px] cursor-pointer"
                 >
-                  Open All {services.length} Services in Box →
+                  Open All {services.length} Services →
                 </button>
               </div>
-              <div className="ios-glass-card rounded-[16px] overflow-hidden">
+              <div className="ios-glass-card ios-soft-glow rounded-[18px] overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
@@ -658,7 +658,7 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleOrderService(svc.id)}
-                                className="px-3.5 py-1.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-[10px] cursor-pointer shadow-sm"
+                                className="px-3.5 py-1.5 text-xs font-semibold text-white ios-glass-btn rounded-[10px] cursor-pointer"
                               >
                                 Order Now
                               </button>
@@ -674,13 +674,13 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
 
             {/* Supported Payment Gateways Showcase */}
             <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
-              <div className="ios-glass-card rounded-[16px] p-6 sm:p-7 flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="ios-glass-card ios-soft-glow rounded-[18px] p-6 sm:p-7 flex flex-col md:flex-row items-center justify-between gap-6">
                 <div className="space-y-1.5 text-center md:text-left">
                   <h2 className="text-xl font-bold text-slate-900 dark:text-white font-display flex items-center justify-center md:justify-start gap-2.5">
                     <IosGlassIcon name="wallet" size="md" tone="amber" /> Verified Payment Methods
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                    Automatic checkout & manual TrxID verification for bKash, Nagad, Rocket, cards & crypto.
+                    bKash, Nagad, Rocket, cards, and crypto with instant checkout.
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center justify-center gap-3">
@@ -864,7 +864,7 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
               </div>
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-[12px] cursor-pointer shadow-sm"
+                className="inline-flex items-center gap-2 px-5 py-2.5 ios-glass-btn text-white text-sm font-semibold rounded-[12px] cursor-pointer"
               >
                 <BrandGlassIcon name="gmail" size="xs" /> Send Inquiry
               </button>
@@ -901,22 +901,22 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
               exit={{ opacity: 0, scale: 0.98, y: 8 }}
               transition={{ duration: 0.12, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-6xl max-h-[88vh] flex flex-col rounded-[22px] overflow-hidden bg-[#F8FAFC] dark:bg-[#0A0F14] border border-slate-200 dark:border-white/15 shadow-2xl"
+              className="w-full max-w-6xl max-h-[88vh] flex flex-col rounded-[22px] overflow-hidden bg-[#F8FAFC]/95 dark:bg-[#0A0F14]/95 backdrop-blur-2xl border border-slate-200 dark:border-white/15 ios-soft-glow shadow-2xl"
             >
-              <div className="px-6 py-5 bg-emerald-600 text-white flex flex-wrap items-center justify-between gap-4 shrink-0">
+              <div className="px-6 py-5 bg-gradient-to-r from-emerald-600/95 via-emerald-600/90 to-teal-600/95 backdrop-blur-xl text-white flex flex-wrap items-center justify-between gap-4 shrink-0 border-b border-white/15">
                 <div className="flex items-center gap-3.5">
                   <IosGlassIcon name="sparkles" size="lg" surface="dark" />
                   <div>
                     <div className="text-[11px] font-semibold uppercase tracking-wider text-emerald-100">
-                      Interactive Service Explorer
+                      Service Explorer
                     </div>
                     <h2 className="text-xl sm:text-2xl font-bold font-display tracking-tight">
-                      All {services.length} Verified SMM Services
+                      All {services.length} Services
                     </h2>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="hidden sm:flex items-center gap-3 text-xs font-semibold bg-white/15 px-3.5 py-2 rounded-[12px]">
+                  <div className="hidden sm:flex items-center gap-3 text-xs font-semibold bg-white/15 backdrop-blur-md px-3.5 py-2 rounded-[12px]">
                     <span>Showing {Math.min(servicesBoxLimit, filteredServices.length)} of {filteredServices.length}</span>
                   </div>
                   <button
@@ -930,7 +930,7 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
                 </div>
               </div>
 
-              <div className="px-5 sm:px-6 py-4 border-b border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] space-y-3 shrink-0">
+              <div className="px-5 sm:px-6 py-4 border-b border-slate-200 dark:border-white/10 bg-white/90 dark:bg-[#111827]/90 backdrop-blur-xl space-y-3 shrink-0">
                 <div className="flex flex-col sm:flex-row gap-3">
                   <div className="relative flex-1">
                     <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -941,7 +941,7 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
                         setSearchQuery(e.target.value);
                         setServicesBoxLimit(36);
                       }}
-                      placeholder="Search service name, category, platform, or ID..."
+                      placeholder="Search service, platform, or ID..."
                       className="w-full pl-10 pr-4 py-2.5 text-sm rounded-[14px] bg-slate-50 dark:bg-[#16202C] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                     />
                   </div>
@@ -951,14 +951,14 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
                       setRefillOnly((r) => !r);
                       setServicesBoxLimit(36);
                     }}
-                    className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-[14px] text-xs font-semibold transition-colors cursor-pointer shrink-0 ${
+                    className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-[14px] text-xs font-semibold cursor-pointer shrink-0 ${
                       refillOnly
-                        ? 'smm-refill-gradient text-white shadow-sm'
-                        : 'bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10'
+                        ? 'smm-refill-gradient text-white'
+                        : 'ios-glass-btn-secondary'
                     }`}
                   >
                     <IosGlassIcon name="star_refresh" size="xs" surface={refillOnly ? 'dark' : undefined} tone="emerald" />
-                    Refill Guaranteed Only
+                    Refill Only
                   </button>
                 </div>
 
@@ -973,10 +973,10 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
                           setSelectedPlatform(p);
                           setServicesBoxLimit(36);
                         }}
-                        className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[12px] text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                        className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[12px] text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
                           active
-                            ? 'bg-emerald-600 text-white shadow-sm'
-                            : 'bg-slate-50 dark:bg-[#16202C] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-emerald-400'
+                            ? 'ios-glass-btn text-white'
+                            : 'ios-glass-btn-secondary'
                         }`}
                       >
                         {p === 'All' ? (
@@ -995,9 +995,9 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
                 {filteredServices.length === 0 ? (
                   <div className="py-16 text-center space-y-3">
                     <IosGlassIcon name="search" size="xl" tone="emerald" className="mx-auto" />
-                    <div className="text-base font-bold text-slate-900 dark:text-white">No services match your filters</div>
+                    <div className="text-base font-bold text-slate-900 dark:text-white">No matching services</div>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Try clearing your search query or switching back to All platforms.
+                      Clear your search or select All platforms.
                     </p>
                     <button
                       type="button"
@@ -1007,7 +1007,7 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
                         setRefillOnly(false);
                         setServicesBoxLimit(36);
                       }}
-                      className="px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-[12px] cursor-pointer"
+                      className="px-4 py-2 text-xs font-semibold text-white ios-glass-btn rounded-[12px] cursor-pointer"
                     >
                       Reset Filters
                     </button>
@@ -1021,7 +1021,7 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
                         return (
                           <div
                             key={svc.id}
-                            className="bg-white dark:bg-[#131C26] border border-slate-200/90 dark:border-white/10 shadow-sm rounded-[20px] p-5 flex flex-col justify-between gap-4 hover:border-emerald-400 dark:hover:border-emerald-500/60 transition-colors"
+                            className="ios-glass-card ios-soft-glow rounded-[20px] p-5 flex flex-col justify-between gap-4 hover:border-emerald-400 dark:hover:border-emerald-500/60 transition-colors"
                           >
                             <div className="space-y-3">
                               <div className="flex items-start justify-between gap-3">
@@ -1085,7 +1085,7 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
                             <button
                               type="button"
                               onClick={() => handleOrderService(svc.id)}
-                              className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-[12px] shadow-sm cursor-pointer flex items-center justify-center gap-2 transition-colors"
+                              className="w-full py-2.5 ios-glass-btn text-white text-xs font-semibold rounded-[12px] cursor-pointer flex items-center justify-center gap-2"
                             >
                               <IosGlassIcon name="send" size="xs" surface="dark" />
                               Order This Service
@@ -1100,7 +1100,7 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
                         <button
                           type="button"
                           onClick={() => setServicesBoxLimit((prev) => prev + 48)}
-                          className="px-6 py-2.5 rounded-[14px] bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm cursor-pointer transition-colors"
+                          className="px-6 py-2.5 rounded-[14px] ios-glass-btn text-white text-xs font-bold cursor-pointer"
                         >
                           Load More Services ({filteredServices.length - servicesBoxLimit} remaining)
                         </button>

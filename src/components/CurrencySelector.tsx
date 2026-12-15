@@ -37,7 +37,7 @@ export const CurrencySelector: React.FC<{
         onClick={() => setOpen((prev) => !prev)}
         aria-label="Select currency"
         aria-expanded={open}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[14px] bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer select-none"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[14px] ios-glass-btn text-white text-xs font-bold cursor-pointer select-none whitespace-nowrap shrink-0"
       >
         <span className="inline-flex items-center justify-center w-4 h-4 rounded-[6px] bg-white/20 text-[11px] font-mono leading-none">
           {activeCurrency.symbol}
@@ -48,7 +48,7 @@ export const CurrencySelector: React.FC<{
 
       {open && (
         <div
-          className={`absolute top-full mt-2 z-50 w-64 rounded-[18px] bg-white dark:bg-[#111A24] border border-slate-200 dark:border-white/15 shadow-2xl overflow-hidden ${
+          className={`absolute top-full mt-2 z-50 w-64 rounded-[18px] ios-glass-card ios-soft-glow overflow-hidden ${
             align === 'right' ? 'right-0' : 'left-0'
           }`}
         >

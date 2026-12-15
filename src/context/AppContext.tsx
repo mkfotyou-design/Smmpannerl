@@ -35,7 +35,7 @@ interface AppContextValue {
     username: string;
     email: string;
     password: string;
-    fullName: string;
+    fullName?: string;
     phone?: string;
     referralCode?: string;
     captchaId?: string;
@@ -63,7 +63,13 @@ const AppContext = createContext<AppContextValue | null>(null);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [bootstrap, setBootstrap] = useState<BootstrapPayload | null>(null);
   const [loading, setLoading] = useState(true);
-  const [currencyCode, setCurrencyCode] = useState('USD');
+  const [currencyCode, setCurrencyCode] = useState<string>(() => {
+    try {
+      return localStorage.getItem('familysmm_currency') || 'USD';
+    } catch {
+      return 'USD';
+    }
+  });
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
   const [darkMode, setDarkMode] = useState<boolean>(() => {
@@ -131,6 +137,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (data.authenticatedUser) {
         if (data.authenticatedUser.currencyCode) {
           setCurrencyCode(data.authenticatedUser.currencyCode);
+          try {
+            localStorage.setItem('familysmm_currency', data.authenticatedUser.currencyCode);
+          } catch {
+            // ignore
+          }
         }
         if (data.authenticatedUser.themePreference === 'dark' || data.authenticatedUser.themePreference === 'light') {
           setDarkMode(data.authenticatedUser.themePreference === 'dark');
@@ -138,6 +149,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (typeof data.authenticatedUser.liquidGlass === 'boolean') {
           setLiquidGlass(data.authenticatedUser.liquidGlass);
         }
+      } else if (getInMemorySessionToken()) {
+        setInMemorySessionToken(null);
       }
       const brand = data.settings?.site_name || 'family Smm';
       document.title = `${brand} — ${data.settings?.site_tagline || 'SMM Panel Platform'}`;
@@ -149,9 +162,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   useEffect(() => {
-    refreshBootstrap();
+    let initialAuthHandled = false;
+    void refreshBootstrap();
     const unsub = onAuthStateChanged(auth, () => {
-      refreshBootstrap();
+      if (!initialAuthHandled) {
+        initialAuthHandled = true;
+        return;
+      }
+      void refreshBootstrap();
     });
     return () => unsub();
   }, [refreshBootstrap]);
@@ -247,7 +265,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         method: 'POST',
         body: JSON.stringify({ identifier, password, captchaId, captchaAnswer, rememberMe }),
       });
-      setInMemorySessionToken(res.token);
+      setInMemorySessionToken(res.token, rememberMe);
       await refreshBootstrap();
       notify('Welcome back.', 'success');
     },
@@ -259,7 +277,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       username: string;
       email: string;
       password: string;
-      fullName: string;
+      fullName?: string;
       phone?: string;
       referralCode?: string;
       captchaId?: string;
@@ -269,7 +287,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         method: 'POST',
         body: JSON.stringify(payload),
       });
-      setInMemorySessionToken(res.token);
+      setInMemorySessionToken(res.token, true);
       await refreshBootstrap();
       notify('Account created and signed in.', 'success');
     },
@@ -312,7 +330,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         loading,
         user: bootstrap?.authenticatedUser ?? null,
         activeCurrency,
-        setActiveCurrencyCode: setCurrencyCode,
+        setActiveCurrencyCode: (code: string) => {
+          setCurrencyCode(code);
+          try {
+            localStorage.setItem('familysmm_currency', code);
+          } catch {
+            // ignore
+          }
+          if (bootstrap?.authenticatedUser) {
+            void apiFetch('/api/user/profile', {
+              method: 'PATCH',
+              body: JSON.stringify({ currencyCode: code }),
+            }).catch(() => {});
+          }
+        },
         darkMode,
         toggleDarkMode,
         liquidGlass,

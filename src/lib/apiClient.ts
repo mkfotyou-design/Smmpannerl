@@ -1,9 +1,33 @@
 import { auth } from './firebase.ts';
 
-let inMemorySessionToken: string | null = null;
+const SESSION_STORAGE_KEY = 'familysmm_session';
 
-export function setInMemorySessionToken(token: string | null) {
+function readStoredSessionToken(): string | null {
+  try {
+    return localStorage.getItem(SESSION_STORAGE_KEY) || sessionStorage.getItem(SESSION_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+let inMemorySessionToken: string | null = readStoredSessionToken();
+
+export function setInMemorySessionToken(token: string | null, rememberMe = true) {
   inMemorySessionToken = token;
+  try {
+    if (!token) {
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+    } else if (rememberMe) {
+      localStorage.setItem(SESSION_STORAGE_KEY, token);
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+    } else {
+      sessionStorage.setItem(SESSION_STORAGE_KEY, token);
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+    }
+  } catch {
+    // ignore storage errors in restricted contexts
+  }
 }
 
 export function getInMemorySessionToken(): string | null {

@@ -68,7 +68,7 @@ const compactInputCls =
   'px-3 py-2 text-xs rounded-[10px] bg-slate-50 dark:bg-[#16202C] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 transition-colors';
 
 const primaryBtnCls =
-  'bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-[12px] shadow-sm active:scale-[0.99] transition-all cursor-pointer';
+  'ios-glass-btn text-white font-semibold rounded-[12px] cursor-pointer';
 
 export const AdminWebsiteSettingsView: React.FC<{
   cmsData: AdminCmsData;
@@ -101,15 +101,15 @@ export const AdminWebsiteSettingsView: React.FC<{
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       onSubmit={saveAllSettings}
-      className="ios-glass-card rounded-[14px] p-6 space-y-5"
+      className="ios-glass-card ios-soft-glow rounded-[14px] p-6 space-y-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 dark:border-white/10 pb-4">
         <div>
           <h2 className="text-base font-bold text-slate-900 dark:text-white font-display">
-            Website, CAPTCHA, Child Panel, SMTP/SMS & Maintenance Settings
+            Platform & Storefront Settings
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Changes synchronize live across the storefront, auth modal, and user portal.
+            Changes sync live across storefront and user portal.
           </p>
         </div>
         <button type="submit" className={`px-4 py-2.5 text-xs ${primaryBtnCls}`}>
@@ -185,23 +185,27 @@ export const AdminCmsView: React.FC<{
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="ios-glass-card rounded-[14px] p-5 space-y-4">
+        <div className="ios-glass-card ios-soft-glow rounded-[14px] p-5 space-y-4">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">Announcements</h3>
           <form
             onSubmit={async (e) => {
               e.preventDefault();
-              await apiFetch(
-                '/api/admin/announcements',
-                {
-                  method: 'POST',
-                  body: JSON.stringify({ title: annTitle, content: annContent, category: 'service_update' }),
-                },
-                true,
-              );
-              setAnnTitle('');
-              setAnnContent('');
-              notify('Announcement published.', 'success');
-              await reload();
+              try {
+                await apiFetch(
+                  '/api/admin/announcements',
+                  {
+                    method: 'POST',
+                    body: JSON.stringify({ title: annTitle, content: annContent, category: 'service_update' }),
+                  },
+                  true,
+                );
+                setAnnTitle('');
+                setAnnContent('');
+                notify('Announcement published.', 'success');
+                await reload();
+              } catch (err: unknown) {
+                notify(err instanceof Error ? err.message : 'Failed to publish announcement.', 'error');
+              }
             }}
             className="space-y-2.5"
           >
@@ -234,8 +238,12 @@ export const AdminCmsView: React.FC<{
                 <button
                   type="button"
                   onClick={async () => {
-                    await apiFetch(`/api/admin/announcements/${a.id}`, { method: 'DELETE' }, true);
-                    await reload();
+                    try {
+                      await apiFetch(`/api/admin/announcements/${a.id}`, { method: 'DELETE' }, true);
+                      await reload();
+                    } catch (err: unknown) {
+                      notify(err instanceof Error ? err.message : 'Failed to delete announcement.', 'error');
+                    }
                   }}
                   title="Delete announcement"
                   className="cursor-pointer hover:scale-105 transition-transform"
@@ -247,23 +255,27 @@ export const AdminCmsView: React.FC<{
           </div>
         </div>
 
-        <div className="ios-glass-card rounded-[14px] p-5 space-y-4">
+        <div className="ios-glass-card ios-soft-glow rounded-[14px] p-5 space-y-4">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">FAQ Manager</h3>
           <form
             onSubmit={async (e) => {
               e.preventDefault();
-              await apiFetch(
-                '/api/admin/faqs',
-                {
-                  method: 'POST',
-                  body: JSON.stringify({ question: faqQ, answer: faqA, category: 'General' }),
-                },
-                true,
-              );
-              setFaqQ('');
-              setFaqA('');
-              notify('FAQ added.', 'success');
-              await reload();
+              try {
+                await apiFetch(
+                  '/api/admin/faqs',
+                  {
+                    method: 'POST',
+                    body: JSON.stringify({ question: faqQ, answer: faqA, category: 'General' }),
+                  },
+                  true,
+                );
+                setFaqQ('');
+                setFaqA('');
+                notify('FAQ added.', 'success');
+                await reload();
+              } catch (err: unknown) {
+                notify(err instanceof Error ? err.message : 'Failed to add FAQ.', 'error');
+              }
             }}
             className="space-y-2.5"
           >
@@ -296,8 +308,12 @@ export const AdminCmsView: React.FC<{
                 <button
                   type="button"
                   onClick={async () => {
-                    await apiFetch(`/api/admin/faqs/${f.id}`, { method: 'DELETE' }, true);
-                    await reload();
+                    try {
+                      await apiFetch(`/api/admin/faqs/${f.id}`, { method: 'DELETE' }, true);
+                      await reload();
+                    } catch (err: unknown) {
+                      notify(err instanceof Error ? err.message : 'Failed to delete FAQ.', 'error');
+                    }
                   }}
                   title="Delete FAQ"
                   className="cursor-pointer hover:scale-105 transition-transform"
@@ -311,24 +327,28 @@ export const AdminCmsView: React.FC<{
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="ios-glass-card rounded-[14px] p-5 space-y-4">
+        <div className="ios-glass-card ios-soft-glow rounded-[14px] p-5 space-y-4">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">Blog Posts</h3>
           <form
             onSubmit={async (e) => {
               e.preventDefault();
-              await apiFetch(
-                '/api/admin/blog',
-                {
-                  method: 'POST',
-                  body: JSON.stringify({ title: blogTitle, excerpt: blogExcerpt, content: blogContent }),
-                },
-                true,
-              );
-              setBlogTitle('');
-              setBlogExcerpt('');
-              setBlogContent('');
-              notify('Blog post published.', 'success');
-              await reload();
+              try {
+                await apiFetch(
+                  '/api/admin/blog',
+                  {
+                    method: 'POST',
+                    body: JSON.stringify({ title: blogTitle, excerpt: blogExcerpt, content: blogContent }),
+                  },
+                  true,
+                );
+                setBlogTitle('');
+                setBlogExcerpt('');
+                setBlogContent('');
+                notify('Blog post published.', 'success');
+                await reload();
+              } catch (err: unknown) {
+                notify(err instanceof Error ? err.message : 'Failed to publish post.', 'error');
+              }
             }}
             className="space-y-2.5"
           >
@@ -365,8 +385,12 @@ export const AdminCmsView: React.FC<{
                 <button
                   type="button"
                   onClick={async () => {
-                    await apiFetch(`/api/admin/blog/${b.id}`, { method: 'DELETE' }, true);
-                    await reload();
+                    try {
+                      await apiFetch(`/api/admin/blog/${b.id}`, { method: 'DELETE' }, true);
+                      await reload();
+                    } catch (err: unknown) {
+                      notify(err instanceof Error ? err.message : 'Failed to delete blog post.', 'error');
+                    }
                   }}
                   title="Delete blog post"
                   className="cursor-pointer hover:scale-105 transition-transform"
@@ -378,21 +402,25 @@ export const AdminCmsView: React.FC<{
           </div>
         </div>
 
-        <div className="ios-glass-card rounded-[14px] p-5 space-y-4">
+        <div className="ios-glass-card ios-soft-glow rounded-[14px] p-5 space-y-4">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">Custom Pages & Menus</h3>
           <form
             onSubmit={async (e) => {
               e.preventDefault();
-              await apiFetch(
-                '/api/admin/pages',
-                {
-                  method: 'POST',
-                  body: JSON.stringify({ slug: pageSlug, title: pageTitle, content: pageContent }),
-                },
-                true,
-              );
-              notify('Page saved.', 'success');
-              await reload();
+              try {
+                await apiFetch(
+                  '/api/admin/pages',
+                  {
+                    method: 'POST',
+                    body: JSON.stringify({ slug: pageSlug, title: pageTitle, content: pageContent }),
+                  },
+                  true,
+                );
+                notify('Page saved.', 'success');
+                await reload();
+              } catch (err: unknown) {
+                notify(err instanceof Error ? err.message : 'Failed to save page.', 'error');
+              }
             }}
             className="space-y-2.5"
           >
@@ -435,16 +463,20 @@ export const AdminCmsView: React.FC<{
           <form
             onSubmit={async (e) => {
               e.preventDefault();
-              await apiFetch(
-                '/api/admin/menus',
-                {
-                  method: 'POST',
-                  body: JSON.stringify({ location: menuLoc, label: menuLabel, href: menuHref }),
-                },
-                true,
-              );
-              setMenuLabel('');
-              await reload();
+              try {
+                await apiFetch(
+                  '/api/admin/menus',
+                  {
+                    method: 'POST',
+                    body: JSON.stringify({ location: menuLoc, label: menuLabel, href: menuHref }),
+                  },
+                  true,
+                );
+                setMenuLabel('');
+                await reload();
+              } catch (err: unknown) {
+                notify(err instanceof Error ? err.message : 'Failed to add menu item.', 'error');
+              }
             }}
             className="flex gap-2 pt-3 border-t border-slate-200/70 dark:border-white/10"
           >
@@ -481,8 +513,12 @@ export const AdminCmsView: React.FC<{
                 <button
                   type="button"
                   onClick={async () => {
-                    await apiFetch(`/api/admin/menus/${m.id}`, { method: 'DELETE' }, true);
-                    await reload();
+                    try {
+                      await apiFetch(`/api/admin/menus/${m.id}`, { method: 'DELETE' }, true);
+                      await reload();
+                    } catch (err: unknown) {
+                      notify(err instanceof Error ? err.message : 'Failed to delete menu item.', 'error');
+                    }
                   }}
                   title="Delete menu item"
                   className="cursor-pointer hover:scale-105 transition-transform"
@@ -505,7 +541,7 @@ export const AdminReportsView: React.FC<{
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="ios-glass-card rounded-[14px] p-6 space-y-3">
+        <div className="ios-glass-card ios-soft-glow rounded-[14px] p-6 space-y-3">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display flex items-center gap-2.5">
             <IosGlassIcon name="bar_chart" size="sm" tone="emerald" /> Deposit Totals by Gateway
           </h3>
@@ -542,7 +578,7 @@ export const AdminReportsView: React.FC<{
           </table>
         </div>
 
-        <div className="ios-glass-card rounded-[14px] p-6 space-y-3">
+        <div className="ios-glass-card ios-soft-glow rounded-[14px] p-6 space-y-3">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">Top Performing Services</h3>
           <table className="w-full text-left text-xs">
             <thead>
@@ -580,7 +616,7 @@ export const AdminReportsView: React.FC<{
         </div>
       </div>
 
-      <div className="ios-glass-card rounded-[14px] p-6 space-y-3">
+      <div className="ios-glass-card ios-soft-glow rounded-[14px] p-6 space-y-3">
         <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">Daily Financial Breakdown (30 Days)</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
@@ -638,14 +674,14 @@ export const AdminCronAndTasksView: React.FC<{
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
-      <div className="ios-glass-card rounded-[14px] p-6 space-y-4">
+      <div className="ios-glass-card ios-soft-glow rounded-[14px] p-6 space-y-4">
         <div className="flex items-center justify-between">
           <div>
             <h3 className="text-base font-bold text-slate-900 dark:text-white font-display flex items-center gap-2.5">
               <IosGlassIcon name="clock" size="sm" tone="emerald" /> Automated Cron Scheduler
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Real background tasks running every 3 minutes for provider sync, refills, and subscriptions.
+              Background tasks for provider sync, refills, and subscriptions.
             </p>
           </div>
         </div>
@@ -666,15 +702,19 @@ export const AdminCronAndTasksView: React.FC<{
                 <button
                   type="button"
                   onClick={async () => {
-                    await apiFetch(
-                      `/api/admin/cron-jobs/${job.id}`,
-                      {
-                        method: 'PATCH',
-                        body: JSON.stringify({ isEnabled: !job.isEnabled }),
-                      },
-                      true,
-                    );
-                    await onRefresh();
+                    try {
+                      await apiFetch(
+                        `/api/admin/cron-jobs/${job.id}`,
+                        {
+                          method: 'PATCH',
+                          body: JSON.stringify({ isEnabled: !job.isEnabled }),
+                        },
+                        true,
+                      );
+                      await onRefresh();
+                    } catch (err: unknown) {
+                      notify(err instanceof Error ? err.message : 'Failed to toggle cron job.', 'error');
+                    }
                   }}
                   className={`px-2.5 py-1 rounded-[10px] font-bold cursor-pointer border ${
                     job.isEnabled
@@ -718,7 +758,7 @@ export const AdminCronAndTasksView: React.FC<{
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="ios-glass-card rounded-[14px] p-6 space-y-3">
+        <div className="ios-glass-card ios-soft-glow rounded-[14px] p-6 space-y-3">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">Recent Cron Execution Logs</h3>
           <div className="divide-y divide-slate-200/70 dark:divide-white/10 max-h-80 overflow-y-auto text-xs">
             {cronLogs.map((l) => (
@@ -740,25 +780,29 @@ export const AdminCronAndTasksView: React.FC<{
           </div>
         </div>
 
-        <div className="ios-glass-card rounded-[14px] p-6 space-y-4">
+        <div className="ios-glass-card ios-soft-glow rounded-[14px] p-6 space-y-4">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">
             Staff Tasks & Operations Checklist
           </h3>
           <form
             onSubmit={async (e) => {
               e.preventDefault();
-              await apiFetch(
-                '/api/admin/tasks',
-                {
-                  method: 'POST',
-                  body: JSON.stringify({ title: taskTitle, description: taskDesc, priority: taskPriority }),
-                },
-                true,
-              );
-              setTaskTitle('');
-              setTaskDesc('');
-              notify('Task added.', 'success');
-              await onRefresh();
+              try {
+                await apiFetch(
+                  '/api/admin/tasks',
+                  {
+                    method: 'POST',
+                    body: JSON.stringify({ title: taskTitle, description: taskDesc, priority: taskPriority }),
+                  },
+                  true,
+                );
+                setTaskTitle('');
+                setTaskDesc('');
+                notify('Task added.', 'success');
+                await onRefresh();
+              } catch (err: unknown) {
+                notify(err instanceof Error ? err.message : 'Failed to create task.', 'error');
+              }
             }}
             className="space-y-2.5"
           >
@@ -801,15 +845,19 @@ export const AdminCronAndTasksView: React.FC<{
                   <button
                     type="button"
                     onClick={async () => {
-                      await apiFetch(
-                        `/api/admin/tasks/${t.id}`,
-                        {
-                          method: 'PATCH',
-                          body: JSON.stringify({ status: done ? 'pending' : 'completed' }),
-                        },
-                        true,
-                      );
-                      await onRefresh();
+                      try {
+                        await apiFetch(
+                          `/api/admin/tasks/${t.id}`,
+                          {
+                            method: 'PATCH',
+                            body: JSON.stringify({ status: done ? 'pending' : 'completed' }),
+                          },
+                          true,
+                        );
+                        await onRefresh();
+                      } catch (err: unknown) {
+                        notify(err instanceof Error ? err.message : 'Failed to update task.', 'error');
+                      }
                     }}
                     className="flex items-start gap-2.5 text-left cursor-pointer"
                   >
@@ -828,8 +876,12 @@ export const AdminCronAndTasksView: React.FC<{
                   <button
                     type="button"
                     onClick={async () => {
-                      await apiFetch(`/api/admin/tasks/${t.id}`, { method: 'DELETE' }, true);
-                      await onRefresh();
+                      try {
+                        await apiFetch(`/api/admin/tasks/${t.id}`, { method: 'DELETE' }, true);
+                        await onRefresh();
+                      } catch (err: unknown) {
+                        notify(err instanceof Error ? err.message : 'Failed to delete task.', 'error');
+                      }
                     }}
                     title="Delete task"
                     className="cursor-pointer hover:scale-105 transition-transform"
@@ -885,7 +937,7 @@ export const AdminAdvancedView: React.FC<{
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="ios-glass-card rounded-[14px] p-5 space-y-3">
+        <div className="ios-glass-card ios-soft-glow rounded-[14px] p-5 space-y-3">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">Themes</h3>
           <div className="space-y-2">
             {adv.themes.map((t) => (
@@ -908,10 +960,14 @@ export const AdminAdvancedView: React.FC<{
                   <button
                     type="button"
                     onClick={async () => {
-                      await apiFetch(`/api/admin/themes/${t.id}/activate`, { method: 'POST' }, true);
-                      await reload();
+                      try {
+                        await apiFetch(`/api/admin/themes/${t.id}/activate`, { method: 'POST' }, true);
+                        await reload();
+                      } catch (err: unknown) {
+                        notify(err instanceof Error ? err.message : 'Failed to activate theme.', 'error');
+                      }
                     }}
-                    className="px-2.5 py-1 border border-slate-200 dark:border-white/15 rounded-[10px] hover:bg-white dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 cursor-pointer"
+                    className="ios-glass-btn-secondary px-2.5 py-1 rounded-[10px] text-slate-700 dark:text-slate-200 cursor-pointer"
                   >
                     Activate
                   </button>
@@ -921,23 +977,27 @@ export const AdminAdvancedView: React.FC<{
           </div>
         </div>
 
-        <div className="ios-glass-card rounded-[14px] p-5 space-y-3">
+        <div className="ios-glass-card ios-soft-glow rounded-[14px] p-5 space-y-3">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">Currencies</h3>
           <form
             onSubmit={async (e) => {
               e.preventDefault();
-              await apiFetch(
-                '/api/admin/currencies',
-                {
-                  method: 'POST',
-                  body: JSON.stringify({ code: curCode, name: curName, symbol: curSym, rateToUsd: curRate }),
-                },
-                true,
-              );
-              setCurCode('');
-              setCurName('');
-              setCurSym('');
-              await reload();
+              try {
+                await apiFetch(
+                  '/api/admin/currencies',
+                  {
+                    method: 'POST',
+                    body: JSON.stringify({ code: curCode, name: curName, symbol: curSym, rateToUsd: curRate }),
+                  },
+                  true,
+                );
+                setCurCode('');
+                setCurName('');
+                setCurSym('');
+                await reload();
+              } catch (err: unknown) {
+                notify(err instanceof Error ? err.message : 'Failed to save currency.', 'error');
+              }
             }}
             className="grid grid-cols-2 gap-2"
           >
@@ -961,30 +1021,34 @@ export const AdminAdvancedView: React.FC<{
           </div>
         </div>
 
-        <div className="ios-glass-card rounded-[14px] p-5 space-y-3">
+        <div className="ios-glass-card ios-soft-glow rounded-[14px] p-5 space-y-3">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">Languages & Coupons</h3>
           <form
             onSubmit={async (e) => {
               e.preventDefault();
-              await apiFetch(
-                '/api/admin/languages',
-                {
-                  method: 'POST',
-                  body: JSON.stringify({ code: langCode, name: langName, nativeName: langNative }),
-                },
-                true,
-              );
-              setLangCode('');
-              setLangName('');
-              setLangNative('');
-              await reload();
+              try {
+                await apiFetch(
+                  '/api/admin/languages',
+                  {
+                    method: 'POST',
+                    body: JSON.stringify({ code: langCode, name: langName, nativeName: langNative }),
+                  },
+                  true,
+                );
+                setLangCode('');
+                setLangName('');
+                setLangNative('');
+                await reload();
+              } catch (err: unknown) {
+                notify(err instanceof Error ? err.message : 'Failed to add language.', 'error');
+              }
             }}
             className="grid grid-cols-3 gap-1.5"
           >
             <input required value={langCode} onChange={(e) => setLangCode(e.target.value)} placeholder="it" className={compactInputCls} />
             <input required value={langName} onChange={(e) => setLangName(e.target.value)} placeholder="Italian" className={compactInputCls} />
             <input required value={langNative} onChange={(e) => setLangNative(e.target.value)} placeholder="Italiano" className={compactInputCls} />
-            <button type="submit" className="col-span-3 py-2 bg-slate-900 dark:bg-emerald-600 text-white text-xs font-bold rounded-[10px] cursor-pointer hover:opacity-90">
+            <button type="submit" className={`col-span-3 py-2 text-xs ${primaryBtnCls}`}>
               Add Language
             </button>
           </form>
@@ -992,17 +1056,21 @@ export const AdminAdvancedView: React.FC<{
           <form
             onSubmit={async (e) => {
               e.preventDefault();
-              await apiFetch(
-                '/api/admin/coupons',
-                {
-                  method: 'POST',
-                  body: JSON.stringify({ code: cpCode, value: cpValue, maxUses: cpMaxUses }),
-                },
-                true,
-              );
-              setCpCode('');
-              notify('Coupon created.', 'success');
-              await reload();
+              try {
+                await apiFetch(
+                  '/api/admin/coupons',
+                  {
+                    method: 'POST',
+                    body: JSON.stringify({ code: cpCode, value: cpValue, maxUses: cpMaxUses }),
+                  },
+                  true,
+                );
+                setCpCode('');
+                notify('Coupon created.', 'success');
+                await reload();
+              } catch (err: unknown) {
+                notify(err instanceof Error ? err.message : 'Failed to create coupon.', 'error');
+              }
             }}
             className="flex gap-1.5 pt-2 border-t border-slate-200/70 dark:border-white/10"
           >
@@ -1031,12 +1099,16 @@ export const AdminAdvancedView: React.FC<{
                     <button
                       type="button"
                       onClick={async () => {
-                        await apiFetch(
-                          `/api/admin/coupons/${cp.id}`,
-                          { method: 'PATCH', body: JSON.stringify({ isActive: !active }) },
-                          true,
-                        );
-                        await reload();
+                        try {
+                          await apiFetch(
+                            `/api/admin/coupons/${cp.id}`,
+                            { method: 'PATCH', body: JSON.stringify({ isActive: !active }) },
+                            true,
+                          );
+                          await reload();
+                        } catch (err: unknown) {
+                          notify(err instanceof Error ? err.message : 'Failed to toggle coupon.', 'error');
+                        }
                       }}
                       className={`px-2 py-0.5 rounded-[6px] text-[10px] font-semibold cursor-pointer ${
                         active
@@ -1049,8 +1121,12 @@ export const AdminAdvancedView: React.FC<{
                     <button
                       type="button"
                       onClick={async () => {
-                        await apiFetch(`/api/admin/coupons/${cp.id}`, { method: 'DELETE' }, true);
-                        await reload();
+                        try {
+                          await apiFetch(`/api/admin/coupons/${cp.id}`, { method: 'DELETE' }, true);
+                          await reload();
+                        } catch (err: unknown) {
+                          notify(err instanceof Error ? err.message : 'Failed to delete coupon.', 'error');
+                        }
                       }}
                       title="Delete coupon"
                       className="cursor-pointer hover:scale-105 transition-transform"
@@ -1066,7 +1142,7 @@ export const AdminAdvancedView: React.FC<{
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="ios-glass-card rounded-[14px] p-5 space-y-3">
+        <div className="ios-glass-card ios-soft-glow rounded-[14px] p-5 space-y-3">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display flex items-center gap-2.5">
             <IosGlassIcon name="shield_check" size="sm" tone="emerald" /> Login History & IP Audit
           </h3>
@@ -1091,7 +1167,7 @@ export const AdminAdvancedView: React.FC<{
           </div>
         </div>
 
-        <div className="ios-glass-card rounded-[14px] p-5 space-y-3">
+        <div className="ios-glass-card ios-soft-glow rounded-[14px] p-5 space-y-3">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display flex items-center gap-2.5">
             <BrandGlassIcon name="gmail" size="sm" /> Email & SMS Verification Logs
           </h3>
@@ -1122,7 +1198,7 @@ export const AdminAdvancedView: React.FC<{
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="ios-glass-card rounded-[14px] p-5 space-y-3">
+        <div className="ios-glass-card ios-soft-glow rounded-[14px] p-5 space-y-3">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">RBAC Roles & Permissions</h3>
           <div className="divide-y divide-slate-200/70 dark:divide-white/10 text-xs">
             {adv.roles.map((r) => (
@@ -1139,7 +1215,7 @@ export const AdminAdvancedView: React.FC<{
           </div>
         </div>
 
-        <div className="ios-glass-card rounded-[14px] p-5 space-y-4">
+        <div className="ios-glass-card ios-soft-glow rounded-[14px] p-5 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">
               System Information & Backup
@@ -1346,7 +1422,7 @@ export const AdminOwnerDatabaseView: React.FC<{
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Single Owner Admin Email Control */}
-        <form onSubmit={handleUpdateOwnerEmail} className="ios-glass-card rounded-[16px] p-6 space-y-4">
+        <form onSubmit={handleUpdateOwnerEmail} className="ios-glass-card ios-soft-glow rounded-[16px] p-6 space-y-4">
           <div className="flex items-center gap-3 border-b border-slate-200/70 dark:border-white/10 pb-3">
             <IosGlassIcon name="crown" size="md" tone="amber" />
             <div>
@@ -1354,7 +1430,7 @@ export const AdminOwnerDatabaseView: React.FC<{
                 Owner Admin Email Security
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Single-owner console lock. Only this verified email can access the Admin Console.
+                Only this verified email can access the Admin Console.
               </p>
             </div>
           </div>
@@ -1403,7 +1479,7 @@ export const AdminOwnerDatabaseView: React.FC<{
         </form>
 
         {/* Cloud SQL PostgreSQL Status & Backup/Restore */}
-        <div className="ios-glass-card rounded-[16px] p-6 space-y-4">
+        <div className="ios-glass-card ios-soft-glow rounded-[16px] p-6 space-y-4">
           <div className="flex items-center gap-3 border-b border-slate-200/70 dark:border-white/10 pb-3">
             <IosGlassIcon name="cube" size="md" tone="emerald" />
             <div>
@@ -1473,7 +1549,7 @@ export const AdminOwnerDatabaseView: React.FC<{
       </div>
 
       {/* Verified PostgreSQL Connection Profile Update */}
-      <form onSubmit={handleSaveDbConfig} className="ios-glass-card rounded-[16px] p-6 space-y-4">
+      <form onSubmit={handleSaveDbConfig} className="ios-glass-card ios-soft-glow rounded-[16px] p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 dark:border-white/10 pb-3">
           <div>
             <h3 className="text-base font-bold text-slate-900 dark:text-white font-display">
@@ -1541,7 +1617,7 @@ export const AdminOwnerDatabaseView: React.FC<{
             type="button"
             disabled={testingDb}
             onClick={handleTestDb}
-            className="px-4 py-2.5 text-xs font-semibold rounded-[12px] border border-slate-200 dark:border-white/15 bg-white dark:bg-[#16202C] hover:border-emerald-500 text-slate-800 dark:text-slate-100 cursor-pointer disabled:opacity-50"
+            className="ios-glass-btn-secondary px-4 py-2.5 text-xs font-semibold rounded-[12px] text-slate-800 dark:text-slate-100 cursor-pointer disabled:opacity-50"
           >
             {testingDb ? 'Testing Connection...' : 'Test Connection'}
           </button>
@@ -1556,7 +1632,7 @@ export const AdminOwnerDatabaseView: React.FC<{
       </form>
 
       {/* Owner & DB Audit History */}
-      <div className="ios-glass-card rounded-[16px] p-6 space-y-3">
+      <div className="ios-glass-card ios-soft-glow rounded-[16px] p-6 space-y-3">
         <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display">
           Owner Security & Database Audit Trail
         </h3>

@@ -610,8 +610,12 @@ export const UserPanel: React.FC<UserPanelProps> = ({
   };
 
   const openTicketThread = async (ticketId: number) => {
-    const res = await apiFetch<{ ticket: TicketItem; messages: TicketMessageItem[] }>(`/api/user/tickets/${ticketId}`, {}, true);
-    setActiveTicket(res);
+    try {
+      const res = await apiFetch<{ ticket: TicketItem; messages: TicketMessageItem[] }>(`/api/user/tickets/${ticketId}`, {}, true);
+      setActiveTicket(res);
+    } catch (err: unknown) {
+      notify(err instanceof Error ? err.message : 'Unable to open ticket thread.', 'error');
+    }
   };
 
   const handleReplyTicket = async (e: React.FormEvent) => {
@@ -640,9 +644,13 @@ export const UserPanel: React.FC<UserPanelProps> = ({
   };
 
   const markNotificationsRead = async () => {
-    await apiFetch('/api/user/notifications/read-all', { method: 'POST' }, true);
-    setUnreadNotifs(0);
-    setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+    try {
+      await apiFetch('/api/user/notifications/read-all', { method: 'POST' }, true);
+      setUnreadNotifs(0);
+      setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+    } catch (err: unknown) {
+      notify(err instanceof Error ? err.message : 'Could not update notifications.', 'error');
+    }
   };
 
   // Filtered Orders for orders / dripfeed / subscriptions views
@@ -1117,7 +1125,7 @@ export const UserPanel: React.FC<UserPanelProps> = ({
             <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-5">
               {/* 2x2 Summary Strip */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="ios-glass-card rounded-[12px] p-3.5 sm:p-4 flex items-center gap-3">
+                <div className="ios-glass-card ios-soft-glow rounded-[14px] p-3.5 sm:p-4 flex items-center gap-3">
                   <IosGlassIcon name="user_filled" alt="Username" size="md" tone="sky" />
                   <div className="min-w-0">
                     <div className="text-sm font-bold text-slate-900 dark:text-white truncate">{user?.username}</div>
@@ -1128,7 +1136,7 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => switchTab('add-funds')}
-                  className="ios-glass-card rounded-[14px] p-3.5 sm:p-4 flex items-center gap-3 text-left hover:border-emerald-400 transition-all cursor-pointer"
+                  className="ios-glass-card ios-soft-glow rounded-[14px] p-3.5 sm:p-4 flex items-center gap-3 text-left hover:border-emerald-400 transition-all cursor-pointer"
                 >
                   <IosGlassIcon name="wallet" alt="Balance" size="md" tone="amber" />
                   <div className="min-w-0">
@@ -1139,7 +1147,7 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                   </div>
                 </button>
 
-                <div className="ios-glass-card rounded-[14px] p-3.5 sm:p-4 flex items-center gap-3">
+                <div className="ios-glass-card ios-soft-glow rounded-[14px] p-3.5 sm:p-4 flex items-center gap-3">
                   <IosGlassIcon name="dollar_up" alt="Total Spent" size="md" tone="emerald" />
                   <div className="min-w-0">
                     <div className="text-sm font-bold font-mono text-slate-900 dark:text-white tabular-nums truncate">
@@ -1152,7 +1160,7 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => switchTab('orders')}
-                  className="ios-glass-card rounded-[14px] p-3.5 sm:p-4 flex items-center gap-3 text-left hover:border-emerald-400 transition-all cursor-pointer"
+                  className="ios-glass-card ios-soft-glow rounded-[14px] p-3.5 sm:p-4 flex items-center gap-3 text-left hover:border-emerald-400 transition-all cursor-pointer"
                 >
                   <IosGlassIcon name="briefcase" alt="Your Orders" size="md" tone="emerald" />
                   <div className="min-w-0">
@@ -1166,7 +1174,7 @@ export const UserPanel: React.FC<UserPanelProps> = ({
               </div>
 
               {/* 4x4 Interactive Platform Filter Grid */}
-              <div className="ios-glass-card rounded-[16px] p-4 space-y-2.5">
+              <div className="ios-glass-card ios-soft-glow rounded-[16px] p-4 space-y-2.5">
                 <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
                   {PLATFORM_GRID_ITEMS.map((item) => {
                     const active = platformFilter === item.id;
@@ -1181,8 +1189,8 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                         }}
                         className={`h-11 rounded-[12px] flex items-center justify-center transition-all cursor-pointer ${
                           active
-                            ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20 ring-2 ring-emerald-400/50'
-                            : 'bg-slate-50 dark:bg-white/[0.04] hover:bg-emerald-50/70 dark:hover:bg-white/[0.09] border border-slate-200 dark:border-white/10'
+                            ? 'ios-glass-btn text-white ring-2 ring-emerald-400/50'
+                            : 'bg-slate-50/90 dark:bg-white/[0.04] hover:bg-emerald-50/70 dark:hover:bg-white/[0.09] border border-slate-200 dark:border-white/10'
                         }`}
                       >
                         {item.id === 'All' ? (
@@ -1206,15 +1214,15 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                     setPlatformFilter('All');
                     setSelectedCategoryId('all');
                   }}
-                  className="w-full py-2 px-4 rounded-[12px] bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200/80 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-800 dark:text-slate-100 text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full py-2 px-4 rounded-[12px] ios-glass-btn-secondary text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <span>{platformFilter === 'All' ? 'All platforms' : `Filtered: ${platformFilter} (Click to show all)`}</span>
+                  <span>{platformFilter === 'All' ? 'All Platforms' : `Showing ${platformFilter} · Reset`}</span>
                   <ChevronDown className="w-3.5 h-3.5" />
                 </button>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div className="lg:col-span-7 ios-glass-card rounded-[16px] p-5 sm:p-6 space-y-5">
+                <div className="lg:col-span-7 ios-glass-card ios-soft-glow rounded-[16px] p-5 sm:p-6 space-y-5">
                   {/* New Order / Mass Order Mode Switcher */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
@@ -1224,10 +1232,10 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                           setOrderMode('single');
                           setTab('new-order');
                         }}
-                        className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-[12px] transition-all cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-[12px] cursor-pointer ${
                           orderMode === 'single'
-                            ? 'bg-emerald-600 text-white shadow-sm'
-                            : 'bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:bg-slate-200/70'
+                            ? 'ios-glass-btn text-white'
+                            : 'ios-glass-btn-secondary'
                         }`}
                       >
                         <IosGlassIcon name="briefcase" size="xs" surface={orderMode === 'single' ? 'dark' : undefined} /> New Order
@@ -1238,10 +1246,10 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                           setOrderMode('mass');
                           setTab('mass-order');
                         }}
-                        className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-[12px] transition-all cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-[12px] cursor-pointer ${
                           orderMode === 'mass'
-                            ? 'bg-emerald-600 text-white shadow-sm'
-                            : 'bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:bg-slate-200/70'
+                            ? 'ios-glass-btn text-white'
+                            : 'ios-glass-btn-secondary'
                         }`}
                       >
                         <IosGlassIcon name="layers" size="xs" surface={orderMode === 'mass' ? 'dark' : undefined} /> Mass Order
@@ -1255,10 +1263,10 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                           setOrderMode('dripfeed');
                           setTab('new-order');
                         }}
-                        className={`px-3 py-1.5 text-[11px] font-semibold rounded-[10px] transition-colors cursor-pointer ${
+                        className={`px-3 py-1.5 text-[11px] font-semibold rounded-[10px] cursor-pointer ${
                           orderMode === 'dripfeed'
-                            ? 'bg-emerald-600 text-white'
-                            : 'bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10'
+                            ? 'ios-glass-btn text-white'
+                            : 'ios-glass-btn-secondary'
                         }`}
                       >
                         Drip-Feed
@@ -1269,10 +1277,10 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                           setOrderMode('subscription');
                           setTab('new-order');
                         }}
-                        className={`px-3 py-1.5 text-[11px] font-semibold rounded-[10px] transition-colors cursor-pointer ${
+                        className={`px-3 py-1.5 text-[11px] font-semibold rounded-[10px] cursor-pointer ${
                           orderMode === 'subscription'
-                            ? 'bg-emerald-600 text-white'
-                            : 'bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10'
+                            ? 'ios-glass-btn text-white'
+                            : 'ios-glass-btn-secondary'
                         }`}
                       >
                         Subscription
@@ -1298,7 +1306,7 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                       <button
                         type="submit"
                         disabled={submittingOrder}
-                        className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-[12px] transition-all cursor-pointer disabled:opacity-50 shadow-sm"
+                        className="w-full py-3 ios-glass-btn text-white text-sm font-semibold rounded-[12px] cursor-pointer disabled:opacity-50"
                       >
                         {submittingOrder ? 'Processing Batch...' : 'Submit Mass Order'}
                       </button>
@@ -1355,8 +1363,13 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                               <button
                                 type="button"
                                 onClick={async () => {
-                                  await apiFetch(`/api/user/order-templates/${tpl.id}`, { method: 'DELETE' }, true);
-                                  await loadUserWorkspace();
+                                  try {
+                                    await apiFetch(`/api/user/order-templates/${tpl.id}`, { method: 'DELETE' }, true);
+                                    notify('Template removed.', 'info');
+                                    await loadUserWorkspace();
+                                  } catch (err: unknown) {
+                                    notify(err instanceof Error ? err.message : 'Failed to delete template.', 'error');
+                                  }
                                 }}
                                 className="text-slate-400 hover:text-rose-500 cursor-pointer"
                               >
@@ -1674,7 +1687,7 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                                     <button
                                       type="button"
                                       onClick={() => setSvcPickerLimit((prev) => prev + 50)}
-                                      className="px-4 py-1.5 rounded-[10px] bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer"
+                                      className="px-4 py-1.5 rounded-[10px] ios-glass-btn text-white text-xs font-semibold cursor-pointer"
                                     >
                                       Show 50 more ({searched.length - visibleSlice.length} remaining)
                                     </button>
@@ -1803,7 +1816,7 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                       <button
                         type="submit"
                         disabled={submittingOrder || !currentService}
-                        className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-sm font-semibold rounded-[12px] transition-all cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20"
+                        className="w-full py-3.5 ios-glass-btn text-white text-sm font-semibold rounded-[12px] cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
                       >
                         <IosGlassIcon name="send" size="xs" surface="dark" />
                         {submittingOrder ? 'Submitting Order...' : 'Submit Order'}
@@ -1820,7 +1833,7 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                           type="button"
                           disabled={savingTemplate}
                           onClick={handleSaveTemplate}
-                          className="px-3.5 py-1.5 text-xs font-semibold border border-slate-200 dark:border-white/15 hover:border-emerald-500 text-emerald-700 dark:text-emerald-300 rounded-[10px] cursor-pointer"
+                          className="px-3.5 py-1.5 text-xs font-semibold ios-glass-btn-secondary rounded-[10px] cursor-pointer"
                         >
                           Save Template
                         </button>
@@ -1831,7 +1844,7 @@ export const UserPanel: React.FC<UserPanelProps> = ({
 
                 {/* Right Card: Service Details (Zero Provider Exposure) */}
                 <div className="lg:col-span-5">
-                  <div className="ios-glass-card rounded-[16px] p-6 space-y-5 sticky top-24">
+                  <div className="ios-glass-card ios-soft-glow rounded-[16px] p-6 space-y-5 sticky top-24">
                     <h3 className="text-sm font-bold text-slate-900 dark:text-white font-display border-b border-slate-200/70 dark:border-white/10 pb-3">
                       Service Specification
                     </h3>
@@ -1891,27 +1904,27 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                   <h1 className="text-2xl font-bold text-slate-900 dark:text-white font-display">
                     {tab === 'dripfeed' ? 'Drip-Feed Orders' : tab === 'subscriptions' ? 'Subscriptions' : 'Orders'}
                   </h1>
-                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Track, filter, refill, cancel, pause, and export your orders.</p>
+                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Search, refill, cancel, or export orders.</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => downloadAuthenticatedFile('/api/user/orders/export', `orders-${Date.now()}.csv`, (m) => notify(m, 'error'))}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 ios-glass-card rounded-[12px] text-xs font-bold text-slate-800 dark:text-white cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 ios-glass-btn-secondary rounded-[12px] text-xs font-bold cursor-pointer"
                   >
                     <IosGlassIcon name="download" size="xs" tone="emerald" /> Export CSV
                   </button>
                   <button
                     type="button"
                     onClick={() => switchTab('new-order')}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-[12px] text-xs font-bold cursor-pointer shadow-md shadow-emerald-600/20"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 ios-glass-btn text-white rounded-[12px] text-xs font-bold cursor-pointer"
                   >
                     <IosGlassIcon name="plus_circle" size="xs" surface="dark" /> New Order
                   </button>
                 </div>
               </div>
 
-              <div className="ios-glass-card rounded-[14px] p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+              <div className="ios-glass-card ios-soft-glow rounded-[14px] p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
                 <select
                   value={orderServiceFilter}
                   onChange={(e) => {
@@ -2133,7 +2146,7 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                               <button
                                 type="button"
                                 onClick={() => openOrderDetails(o.id)}
-                                className="px-3 py-1.5 rounded-[10px] bg-emerald-600 hover:bg-emerald-700 shadow-sm text-white font-bold cursor-pointer"
+                                className="px-3 py-1.5 rounded-[10px] ios-glass-btn text-white font-bold cursor-pointer"
                               >
                                 View
                               </button>
@@ -2174,7 +2187,7 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                           type="button"
                           onClick={() => setOrderPage(pNum)}
                           className={`px-2.5 py-1 rounded-[10px] font-bold cursor-pointer ${
-                            safeOrderPage === pNum ? 'bg-emerald-600 hover:bg-emerald-700 shadow-sm text-white' : 'border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10'
+                            safeOrderPage === pNum ? 'ios-glass-btn text-white' : 'border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10'
                           }`}
                         >
                           {pNum}
@@ -2252,14 +2265,14 @@ export const UserPanel: React.FC<UserPanelProps> = ({
 
           {/* 4. SERVICES DIRECTORY */}
           {tab === 'services' && (
-            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="ios-glass-card rounded-[14px] overflow-hidden border border-slate-200 dark:border-white/10">
-              <div className="px-6 py-5 bg-emerald-600 text-white flex flex-wrap items-center justify-between gap-4">
+            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="ios-glass-card ios-soft-glow rounded-[16px] overflow-hidden border border-slate-200 dark:border-white/10">
+              <div className="px-6 py-5 bg-gradient-to-r from-emerald-600/95 via-emerald-600/90 to-teal-600/95 backdrop-blur-xl text-white flex flex-wrap items-center justify-between gap-4 border-b border-white/15">
                 <div className="flex items-center gap-3">
                   <IosGlassIcon name="sparkles" size="lg" surface="dark" />
                   <div>
                     <h1 className="text-xl sm:text-2xl font-bold font-display">All Services Catalog</h1>
                     <p className="text-xs text-emerald-100 font-medium">
-                      Browse all {allServices.length} verified services, favorite rates, and order directly.
+                      Browse {allServices.length} live services.
                     </p>
                   </div>
                 </div>
@@ -2385,10 +2398,10 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                       key={f.id}
                       type="button"
                       onClick={() => setSvcFilterMode(f.id)}
-                      className={`px-3.5 py-1.5 text-xs font-semibold rounded-[10px] cursor-pointer transition-all ${
+                      className={`px-3.5 py-1.5 text-xs font-semibold rounded-[10px] cursor-pointer ${
                         svcFilterMode === f.id
-                          ? 'bg-emerald-600 text-white shadow-sm'
-                          : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                          ? 'ios-glass-btn text-white'
+                          : 'ios-glass-btn-secondary'
                       }`}
                     >
                       {f.label}
@@ -2401,7 +2414,7 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                 {filteredDirectoryServices.slice(0, 4).map((s) => {
                   const cat = categoryMap.get(s.categoryId);
                   return (
-                    <div key={s.id} className="ios-glass-card rounded-[16px] p-5 flex flex-col justify-between gap-4 hover:border-emerald-400 transition-all">
+                    <div key={s.id} className="ios-glass-card ios-soft-glow rounded-[16px] p-5 flex flex-col justify-between gap-4 hover:border-emerald-400 transition-all">
                       <div className="flex items-start justify-between gap-2">
                         <PlatformLogo platform={cat?.platform || s.name} size="md" />
                         <button type="button" onClick={() => handleToggleFavorite(s.id)} className="cursor-pointer">
@@ -2425,7 +2438,7 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                           setSelectedServiceId(s.id);
                           setTab('new-order');
                         }}
-                        className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-[12px] cursor-pointer transition-all"
+                        className="w-full py-2.5 ios-glass-btn text-white text-xs font-semibold rounded-[12px] cursor-pointer"
                       >
                         Order Now
                       </button>
@@ -2434,7 +2447,7 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                 })}
               </div>
 
-              <div className="ios-glass-card rounded-[12px] overflow-hidden">
+              <div className="ios-glass-card ios-soft-glow rounded-[12px] overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
@@ -2480,7 +2493,7 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                                   setSelectedServiceId(s.id);
                                   setTab('new-order');
                                 }}
-                                className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 shadow-sm text-white font-bold rounded-[10px] cursor-pointer"
+                                className="px-3.5 py-1.5 ios-glass-btn text-white font-bold rounded-[10px] cursor-pointer"
                               >
                                 Order
                               </button>
@@ -2496,7 +2509,7 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                     <button
                       type="button"
                       onClick={() => setDirCatalogLimit((prev) => prev + 50)}
-                      className="px-5 py-2 rounded-[12px] bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm cursor-pointer"
+                      className="px-5 py-2 rounded-[12px] ios-glass-btn text-white text-xs font-bold cursor-pointer"
                     >
                       Show 50 more services ({filteredDirectoryServices.length - dirCatalogLimit} remaining)
                     </button>
@@ -2525,18 +2538,18 @@ export const UserPanel: React.FC<UserPanelProps> = ({
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h1 className="text-2xl font-bold text-slate-900 dark:text-white font-display">Wallet Transactions</h1>
-                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Immutable ledger of every deposit, order debit, refund, and referral reward.</p>
+                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Deposits, order charges, refunds, and rewards.</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => downloadAuthenticatedFile('/api/user/transactions/export', `transactions-${Date.now()}.csv`, (m) => notify(m, 'error'))}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 ios-glass-card rounded-[12px] text-xs font-bold text-slate-800 dark:text-white cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 ios-glass-btn-secondary rounded-[12px] text-xs font-bold cursor-pointer"
                 >
                   <IosGlassIcon name="download" size="xs" tone="emerald" /> Export CSV
                 </button>
               </div>
 
-              <div className="ios-glass-card rounded-[14px] overflow-hidden">
+              <div className="ios-glass-card ios-soft-glow rounded-[14px] overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
@@ -2581,12 +2594,12 @@ export const UserPanel: React.FC<UserPanelProps> = ({
               <div>
                 <h1 className="text-2xl font-bold text-slate-900 dark:text-white font-display">Affiliate & Referral Program</h1>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                  Invite friends & agencies and earn {bootstrap?.settings?.referral_commission_rate || '10'}% commission on every approved deposit.
+                  Earn {bootstrap?.settings?.referral_commission_rate || '10'}% commission on referred deposits.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="md:col-span-2 ios-glass-card rounded-[14px] p-6 space-y-3">
+                <div className="md:col-span-2 ios-glass-card ios-soft-glow rounded-[14px] p-6 space-y-3">
                   <div className="text-xs font-bold text-slate-900 dark:text-white">Your Unique Referral Link</div>
                   <div className="flex flex-wrap gap-2">
                     <input
@@ -2600,7 +2613,7 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                         navigator.clipboard.writeText(`${window.location.origin}/?ref=${referralData?.referralCode || user?.referralCode || ''}`);
                         notify('Referral link copied!', 'success');
                       }}
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 shadow-md shadow-emerald-600/20 text-white text-xs font-bold rounded-[12px] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 ios-glass-btn text-white text-xs font-bold rounded-[12px] cursor-pointer"
                     >
                       <IosGlassIcon name="copy" size="xs" surface="dark" /> Copy Link
                     </button>
@@ -2657,18 +2670,18 @@ export const UserPanel: React.FC<UserPanelProps> = ({
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h1 className="text-2xl font-bold text-slate-900 dark:text-white font-display">Support Box</h1>
-                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Get help from our billing and technical support team 24/7.</p>
+                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">24/7 order and billing assistance.</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setCreateTicketOpen(true)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 shadow-md shadow-emerald-600/20 text-white text-xs font-bold rounded-[12px] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 ios-glass-btn text-white text-xs font-bold rounded-[12px] cursor-pointer"
                 >
                   <IosGlassIcon name="plus_circle" size="xs" surface="dark" /> Open Ticket
                 </button>
               </div>
 
-              <div className="ios-glass-card rounded-[14px] overflow-hidden">
+              <div className="ios-glass-card ios-soft-glow rounded-[14px] overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
@@ -2695,7 +2708,7 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                             <button
                               type="button"
                               onClick={() => openTicketThread(t.id)}
-                              className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 shadow-sm text-white font-bold rounded-[10px] cursor-pointer"
+                              className="px-3.5 py-1.5 ios-glass-btn text-white font-bold rounded-[10px] cursor-pointer"
                             >
                               View
                             </button>
@@ -2764,7 +2777,7 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                       <span>{tktAttachment ? tktAttachment.name : 'Attach screenshot (optional, max 900KB)'}</span>
                       <input type="file" accept="image/*" onChange={(e) => handleImageAttachment(e.target.files?.[0], 'new')} className="hidden" />
                     </label>
-                    <button type="submit" className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 shadow-md shadow-emerald-600/20 text-white text-sm font-bold rounded-[12px] cursor-pointer">
+                    <button type="submit" className="w-full py-3 ios-glass-btn text-white text-sm font-bold rounded-[12px] cursor-pointer">
                       Submit Ticket
                     </button>
                   </form>
@@ -2825,7 +2838,7 @@ export const UserPanel: React.FC<UserPanelProps> = ({
                           <IosGlassIcon name="clip" size="xs" tone="slate" />
                           <input type="file" accept="image/*" onChange={(e) => handleImageAttachment(e.target.files?.[0], 'reply')} className="hidden" />
                         </label>
-                        <button type="submit" className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 shadow-sm text-white text-xs font-bold rounded-[10px] cursor-pointer">
+                        <button type="submit" className="px-4 py-2 ios-glass-btn text-white text-xs font-bold rounded-[10px] cursor-pointer">
                           Reply
                         </button>
                       </div>
@@ -2847,8 +2860,8 @@ export const UserPanel: React.FC<UserPanelProps> = ({
           {tab === 'resources' && (
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
               <div>
-                <h1 className="text-2xl font-bold text-slate-900 dark:text-white font-display">Announcements, FAQ & Guides</h1>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Service updates, platform FAQs, growth blog posts, and legal policies.</p>
+                <h1 className="text-2xl font-bold text-slate-900 dark:text-white font-display">Announcements & FAQ</h1>
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Platform updates, FAQs, and guides.</p>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
