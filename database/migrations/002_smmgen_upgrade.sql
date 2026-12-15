@@ -1,0 +1,110 @@
+-- Non-destructive migration for SMMGen Upgrade (44-table architecture)
+
+ALTER TABLE users ADD COLUMN IF NOT EXISTS phone TEXT NOT NULL DEFAULT '';
+ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_url TEXT NOT NULL DEFAULT '';
+ALTER TABLE users ADD COLUMN IF NOT EXISTS sms_verified BOOLEAN NOT NULL DEFAULT FALSE;
+
+ALTER TABLE services ADD COLUMN IF NOT EXISTS fallback_provider_id INTEGER REFERENCES providers(id) ON DELETE SET NULL;
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS subscription_status TEXT NOT NULL DEFAULT 'active';
+
+ALTER TABLE deposits ADD COLUMN IF NOT EXISTS sender_number TEXT NOT NULL DEFAULT '';
+ALTER TABLE deposits ADD COLUMN IF NOT EXISTS receipt_image_url TEXT;
+ALTER TABLE deposits ADD COLUMN IF NOT EXISTS rejection_reason TEXT NOT NULL DEFAULT '';
+
+CREATE TABLE IF NOT EXISTS login_history (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  ip_address TEXT NOT NULL DEFAULT 'unknown',
+  user_agent TEXT NOT NULL DEFAULT '',
+  method TEXT NOT NULL DEFAULT 'password',
+  status TEXT NOT NULL DEFAULT 'success',
+  created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS verification_logs (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  channel TEXT NOT NULL DEFAULT 'email',
+  target TEXT NOT NULL,
+  code_hash TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending',
+  expires_at TIMESTAMP NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS client_service_overrides (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  service_id INTEGER NOT NULL REFERENCES services(id) ON DELETE CASCADE,
+  custom_rate_per_1000 NUMERIC(14,4),
+  is_hidden BOOLEAN NOT NULL DEFAULT FALSE,
+  updated_at TIMESTAMP NOT NULL DEFAULT NOW(),
+  UNIQUE (user_id, service_id)
+);
+
+CREATE TABLE IF NOT EXISTS child_panels (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  domain TEXT NOT NULL UNIQUE,
+  currency_code TEXT NOT NULL DEFAULT 'USD',
+  admin_username TEXT NOT NULL,
+  price_per_month NUMERIC(14,2) NOT NULL DEFAULT 25.00,
+  status TEXT NOT NULL DEFAULT 'pending',
+  api_key_prefix TEXT NOT NULL DEFAULT '',
+  notes TEXT NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS bank_accounts (
+  id SERIAL PRIMARY KEY,
+  bank_name TEXT NOT NULL,
+  account_name TEXT NOT NULL,
+  account_number TEXT NOT NULL,
+  branch_name TEXT NOT NULL DEFAULT '',
+  routing_code TEXT NOT NULL DEFAULT '',
+  instructions TEXT NOT NULL DEFAULT '',
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS order_templates (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  service_id INTEGER NOT NULL REFERENCES services(id) ON DELETE CASCADE,
+  link TEXT NOT NULL,
+  quantity INTEGER NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS cron_jobs (
+  id SERIAL PRIMARY KEY,
+  slug TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL,
+  schedule_label TEXT NOT NULL DEFAULT 'Every 5 minutes',
+  is_enabled BOOLEAN NOT NULL DEFAULT TRUE,
+  last_run_at TIMESTAMP,
+  last_status TEXT NOT NULL DEFAULT 'idle',
+  last_summary TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS cron_logs (
+  id SERIAL PRIMARY KEY,
+  cron_job_id INTEGER NOT NULL REFERENCES cron_jobs(id) ON DELETE CASCADE,
+  status TEXT NOT NULL DEFAULT 'success',
+  items_processed INTEGER NOT NULL DEFAULT 0,
+  details TEXT NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS admin_tasks (
+  id SERIAL PRIMARY KEY,
+  title TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  priority TEXT NOT NULL DEFAULT 'medium',
+  status TEXT NOT NULL DEFAULT 'pending',
+  assigned_to_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+);

@@ -1,0 +1,6 @@
+{
+  "name": "VerdantSMM — Commercial SMM Panel Platform",
+  "description": "Full-featured commercial SMM Panel with user workspace, automated order fulfillment, provider API sync, financial ledger, and complete administrator console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
